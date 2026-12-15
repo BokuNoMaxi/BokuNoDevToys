@@ -1,37 +1,46 @@
 <script lang="ts">
 	import JsonNode from '$lib/components/JsonNode.svelte';
 	import { t } from '$lib/i18n';
+	import { minifyJson } from '$lib/core/format';
 
 	let input = $state('');
 	let parsed = $state<unknown>(null);
 	let error = $state('');
 	let rawFormatted = $state('');
+	let minified = $state('');
+	let mode = $state<'format' | 'minify'>('format');
 	let view = $state<'tree' | 'raw'>('tree');
 	let copied = $state(false);
 
-	function format() {
+	function run(next: 'format' | 'minify') {
+		mode = next;
 		error = '';
 		parsed = null;
 		rawFormatted = '';
+		minified = '';
 		if (!input.trim()) return;
 		try {
 			const obj = JSON.parse(input);
 			parsed = obj;
-			rawFormatted = JSON.stringify(obj, null, 2);
+			if (next === 'minify') {
+				minified = minifyJson(input);
+			} else {
+				rawFormatted = JSON.stringify(obj, null, 2);
+			}
 		} catch (e) {
 			error = (e as Error).message;
 		}
 	}
 
 	function copy() {
-		navigator.clipboard.writeText(rawFormatted);
+		navigator.clipboard.writeText(mode === 'minify' ? minified : rawFormatted);
 		copied = true;
 		setTimeout(() => { copied = false; }, 2000);
 	}
 
 	function handlePaste() {
-		// auto-format after paste
-		setTimeout(format, 0);
+		// auto-run the last chosen action after paste
+		setTimeout(() => run(mode), 0);
 	}
 </script>
 
@@ -50,32 +59,47 @@
 		{#if error}
 			<p class="mt-2 text-red-300 text-sm font-mono" role="alert">{error}</p>
 		{/if}
-		<button
-			onclick={format}
-			disabled={!input.trim()}
-			class="mt-3 px-5 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:opacity-40 text-white rounded-lg text-sm font-medium transition-colors"
-		>{$t('json').format}</button>
+		<div class="mt-3 flex flex-wrap gap-2" role="group" aria-label={$t('json').actionsLabel}>
+			<button
+				onclick={() => run('format')}
+				disabled={!input.trim()}
+				class="px-5 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:opacity-40 text-white rounded-lg text-sm font-medium transition-colors"
+			>{$t('json').format}</button>
+			<button
+				onclick={() => run('minify')}
+				disabled={!input.trim()}
+				class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-slate-200 hover:text-white rounded-lg text-sm font-medium transition-colors"
+			>{$t('json').minify}</button>
+		</div>
 	</div>
 
 	{#if parsed !== null}
-		<div class="bg-slate-800 rounded-xl p-6">
+		<div class="bg-slate-800 rounded-xl p-6" aria-live="polite">
 			<div class="flex items-center justify-between mb-4">
-				<div class="flex gap-2">
-					<button
-						onclick={() => view = 'tree'}
-						class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {view === 'tree' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
-					>🌲 {$t('json').tree}</button>
-					<button
-						onclick={() => view = 'raw'}
-						class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {view === 'raw' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
-					>{ '{}'} {$t('json').raw}</button>
-				</div>
+				{#if mode === 'minify'}
+					<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('json').minified}</h2>
+				{:else}
+					<div class="flex gap-2" role="group" aria-label={$t('json').viewLabel}>
+						<button
+							onclick={() => view = 'tree'}
+							aria-pressed={view === 'tree'}
+							class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {view === 'tree' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
+						><span aria-hidden="true">🌲</span> {$t('json').tree}</button>
+						<button
+							onclick={() => view = 'raw'}
+							aria-pressed={view === 'raw'}
+							class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {view === 'raw' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
+						><span aria-hidden="true">{'{}'}</span> {$t('json').raw}</button>
+					</div>
+				{/if}
 				<button onclick={copy} class="text-sm px-3 py-1 rounded-md border border-slate-600 hover:border-violet-500 text-slate-300 hover:text-violet-300 transition-colors">
 					{copied ? $t('json').copied : $t('json').copy}
 				</button>
 			</div>
 
-			{#if view === 'tree'}
+			{#if mode === 'minify'}
+				<pre class="bg-slate-900 rounded-lg p-4 text-xs font-mono text-slate-300 max-h-[600px] overflow-y-auto whitespace-pre-wrap break-all">{minified}</pre>
+			{:else if view === 'tree'}
 				<div class="bg-slate-900 rounded-lg p-4 font-mono text-sm overflow-x-auto max-h-[600px] overflow-y-auto">
 					<JsonNode value={parsed} />
 				</div>
