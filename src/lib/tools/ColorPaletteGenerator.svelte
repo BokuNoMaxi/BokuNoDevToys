@@ -97,9 +97,9 @@
 	<div class="bg-slate-800 rounded-xl p-6">
 		<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">Basisfarbe</label>
 		<div class="flex gap-3 items-center">
-			<input type="color" bind:value={baseHex} class="h-12 w-16 rounded-lg border border-slate-600 bg-slate-900 p-0.5 cursor-pointer" />
-			<input type="text" bind:value={baseHex} class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500" />
-			<div class="w-12 h-12 rounded-lg border border-slate-600 shrink-0" style="background:{baseHex}"></div>
+			<input type="color" bind:value={baseHex} class="h-12 w-16 rounded-md border border-slate-600 bg-slate-900 p-0.5 cursor-pointer" />
+			<input type="text" bind:value={baseHex} class="w-32 bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500" />
+			<div class="w-12 h-12 rounded-md border border-slate-600 shrink-0" style="background:{baseHex}"></div>
 		</div>
 	</div>
 
@@ -119,7 +119,7 @@
 						class="flex flex-col items-center gap-1.5 group"
 						title={color}
 					>
-						<div class="w-14 h-14 rounded-lg border-2 border-transparent group-hover:border-white/30 transition-all" style="background:{color}"></div>
+						<div class="w-14 h-14 rounded-md border-2 border-transparent group-hover:border-white/30 transition-colors" style="background:{color}"></div>
 						<span class="text-xs font-mono text-slate-300 group-hover:text-white transition-colors">
 							{copiedHex === color ? '✓' : color}
 						</span>

@@ -127,10 +127,10 @@
 
 <div class="space-y-4">
 	<div class="bg-slate-800 rounded-xl p-6 space-y-4">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('csvViewer').input}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('csvViewer').input}</h2>
 		<label
-			class="flex flex-col items-center justify-center border-2 border-dashed rounded-lg px-4 py-6 cursor-pointer transition-colors
-				{dragging ? 'border-violet-500 bg-violet-900/20' : 'border-slate-600 hover:border-slate-500'}"
+			class="flex flex-col items-center justify-center border-2 border-dashed rounded-md px-4 py-6 cursor-pointer transition-colors
+				{dragging ? 'border-violet-500 bg-violet-950' : 'border-slate-600 hover:border-slate-500'}"
 			ondragover={(e) => { e.preventDefault(); dragging = true; }}
 			ondragleave={() => dragging = false}
 			ondrop={handleDrop}
@@ -138,7 +138,7 @@
 			<svg class="w-8 h-8 text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 			</svg>
-			<span class="text-sm text-slate-300">{$t('csvViewer').dropZone}</span>
+			<span class="text-base text-slate-300">{$t('csvViewer').dropZone}</span>
 			{#if fileName}<span class="mt-1 text-xs text-violet-300">{fileName}</span>{/if}
 			<input type="file" accept=".csv,.tsv,.txt" onchange={handleFileInput} class="sr-only" />
 		</label>
@@ -155,7 +155,7 @@
 			bind:value={raw}
 			placeholder={$t('csvViewer').pastePlaceholder}
 			rows="5"
-			class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-xs font-mono resize-y"
+			class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-xs font-mono resize-y"
 		></textarea>
 
 		<!-- Options -->
@@ -202,10 +202,10 @@
 			<button
 				onclick={load}
 				disabled={!raw.trim()}
-				class="px-6 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors"
+				class="px-6 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:bg-slate-700 disabled:text-slate-200 disabled:cursor-not-allowed text-white rounded-md font-medium transition-colors"
 			>{$t('csvViewer').parse}</button>
 			{#if raw || data}
-				<button onclick={clear} class="px-4 py-2.5 text-slate-300 hover:text-slate-100 text-sm transition-colors">{$t('csvViewer').clear}</button>
+				<button onclick={clear} class="px-4 py-2.5 text-slate-300 hover:text-slate-100 text-base transition-colors">{$t('csvViewer').clear}</button>
 			{/if}
 		</div>
 	</div>
@@ -213,7 +213,7 @@
 	{#if data}
 		<div class="bg-slate-800 rounded-xl p-6">
 			<div class="flex items-center gap-4 mb-4 flex-wrap">
-				<p class="text-sm text-slate-300">
+				<p class="text-base text-slate-300">
 					<span class="text-emerald-400 font-semibold">{data.rows.length}</span> {$t('csvViewer').rows}
 					&nbsp;·&nbsp;
 					<span class="text-sky-300 font-semibold">{data.headers.length}</span> {$t('csvViewer').columns}
@@ -250,7 +250,7 @@
 			</fieldset>
 
 			{#if visibleColIndices.length === 0}
-				<p class="text-sm text-slate-300">{$t('csvViewer').noColumnsVisible}</p>
+				<p class="text-base text-slate-300">{$t('csvViewer').noColumnsVisible}</p>
 			{:else}
 			<div class="overflow-x-auto">
 				<table class="w-full text-xs border-collapse">
@@ -275,7 +275,7 @@
 					</thead>
 					<tbody>
 						{#each displayRows as row, ri}
-							<tr class="border-b border-slate-800/50 {ri % 2 === 0 ? '' : 'bg-slate-900/20'} hover:bg-slate-700/20">
+							<tr class="border-b border-slate-800 {ri % 2 === 0 ? '' : 'bg-slate-900'} hover:bg-slate-800">
 								{#each visibleColIndices as ci}
 									<td class="py-1.5 px-3 text-slate-300 font-mono max-w-xs truncate" title={row[ci] ?? ''}>{row[ci] ?? ''}</td>
 								{/each}
@@ -288,7 +288,7 @@
 		</div>
 	{:else if parsed}
 		<div class="bg-slate-800 rounded-xl p-6">
-			<p class="text-slate-300 text-sm">{$t('csvViewer').empty}</p>
+			<p class="text-slate-300 text-base">{$t('csvViewer').empty}</p>
 		</div>
 	{/if}
 </div>

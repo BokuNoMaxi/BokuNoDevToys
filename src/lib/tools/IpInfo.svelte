@@ -88,12 +88,12 @@
 	<!-- IP Cards -->
 	{#if !requested}
 		<div class="bg-slate-800 rounded-xl p-6">
-			<button type="button" onclick={detect} class="px-4 py-2 rounded-lg text-sm bg-violet-700 text-white hover:bg-violet-600 transition-colors">{$t('ipInfo').lookup}</button>
+			<button type="button" onclick={detect} class="px-4 py-2 rounded-md text-base bg-violet-700 text-white hover:bg-violet-600 transition-colors">{$t('ipInfo').lookup}</button>
 			<p class="text-xs text-slate-300 mt-3">{$t('ipInfo').lookupNote}</p>
 		</div>
 	{:else if loading}
 		<div class="bg-slate-800 rounded-xl p-8 flex items-center justify-center">
-			<p class="text-slate-300 text-sm">{$t('ipInfo').loading}</p>
+			<p class="text-slate-300 text-base">{$t('ipInfo').loading}</p>
 		</div>
 	{:else}
 		<div class="grid grid-cols-1 {ipv6 ? 'lg:grid-cols-2' : ''} gap-4">
@@ -103,7 +103,7 @@
 						<span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">{card.label}</span>
 					</div>
 					{#if card.data?.error}
-						<p class="text-red-300 text-sm">{$t('ipInfo').error}</p>
+						<p class="text-red-300 text-base">{$t('ipInfo').error}</p>
 					{:else}
 						<p class="text-2xl font-mono font-bold text-violet-300 mb-4 break-all">{card.data?.ip}</p>
 						{#if card.data?.geo}
@@ -118,7 +118,7 @@
 								] as item}
 									<div>
 										<p class="text-xs text-slate-300">{item.label}</p>
-										<p class="text-sm {item.color} font-medium">{item.value}</p>
+										<p class="text-base {item.color} font-medium">{item.value}</p>
 									</div>
 								{/each}
 							</div>
@@ -133,25 +133,25 @@
 
 	<!-- CIDR Calculator -->
 	<div class="bg-slate-800 rounded-xl p-6 space-y-4">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('ipInfo').cidrCalc}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('ipInfo').cidrCalc}</h2>
 		<div class="flex gap-3 flex-wrap">
 			<div class="flex-1 min-w-40">
 				<label for="cidr-ip" class="block text-xs text-slate-300 mb-1">{$t('ipInfo').cidrIp}</label>
 				<input id="cidr-ip" bind:value={cidrIp} placeholder="192.168.1.0"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-sm" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-base" />
 			</div>
 			<div class="w-24">
 				<label for="cidr-pfx" class="block text-xs text-slate-300 mb-1">{$t('ipInfo').cidrPrefix}</label>
 				<div class="flex items-center gap-1">
-					<span class="text-slate-300 text-sm">/</span>
+					<span class="text-slate-300 text-base">/</span>
 					<input id="cidr-pfx" bind:value={cidrPfx} type="number" min="0" max="32"
-						class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-sm" />
+						class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-base" />
 				</div>
 			</div>
 			<div class="flex-1 min-w-40">
 				<label for="cidr-test" class="block text-xs text-slate-300 mb-1">{$t('ipInfo').cidrTestIp}</label>
 				<input id="cidr-test" bind:value={cidrTest} placeholder="192.168.1.50"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-sm" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-base" />
 			</div>
 		</div>
 
@@ -163,9 +163,9 @@
 					{ label: $t('ipInfo').cidrHosts, value: cidrResult.hosts.toLocaleString(), color: 'text-violet-300' },
 					...(cidrResult.contains !== null ? [{ label: $t('ipInfo').cidrContains, value: cidrResult.contains ? $t('ipInfo').yes : $t('ipInfo').no, color: cidrResult.contains ? 'text-emerald-400' : 'text-red-300' }] : []),
 				] as item}
-					<div class="bg-slate-900 rounded-lg p-3">
+					<div class="bg-slate-900 rounded-md p-3">
 						<p class="text-xs text-slate-300 mb-1">{item.label}</p>
-						<p class="font-mono text-sm font-bold {item.color}">{item.value}</p>
+						<p class="font-mono text-base font-bold {item.color}">{item.value}</p>
 					</div>
 				{/each}
 			</div>

@@ -88,7 +88,7 @@
 	<div class="bg-slate-800 rounded-xl p-6 space-y-4">
 		<div class="flex items-center gap-3 flex-wrap">
 			<label
-				class="flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 hover:border-slate-500 rounded-lg cursor-pointer text-sm text-slate-300 hover:text-slate-100 transition-colors"
+				class="flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 hover:border-slate-500 rounded-md cursor-pointer text-base text-slate-300 hover:text-slate-100 transition-colors"
 				ondragover={(e) => { e.preventDefault(); dropped = true; }}
 				ondragleave={() => dropped = false}
 				ondrop={handleDrop}
@@ -110,7 +110,7 @@
 				bind:value={svgCode}
 				placeholder={$t('svgViewer').paste}
 				rows="6"
-				class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 font-mono text-xs placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
+				class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 font-mono text-xs placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
 				spellcheck="false"
 			></textarea>
 		</div>
@@ -133,7 +133,7 @@
 						{/each}
 					</div>
 				</div>
-				<div class="rounded-lg overflow-hidden flex items-center justify-center min-h-48" style={bgStyles[bg]}>
+				<div class="rounded-md overflow-hidden flex items-center justify-center min-h-48" style={bgStyles[bg]}>
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html safeHtml}
 				</div>
@@ -162,12 +162,12 @@
 				<div>
 					<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">Download</h2>
 					<div class="space-y-2">
-						<button onclick={downloadSvg} class="w-full px-4 py-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-slate-100 rounded-lg text-sm transition-colors">{$t('svgViewer').downloadSvg}</button>
+						<button onclick={downloadSvg} class="w-full px-4 py-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-slate-100 rounded-md text-base transition-colors">{$t('svgViewer').downloadSvg}</button>
 						<div class="flex gap-2">
-							<select bind:value={pngSize} class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-2 text-slate-200 text-xs focus:outline-none focus:border-violet-500">
+							<select bind:value={pngSize} class="bg-slate-900 border border-slate-700 rounded-md px-2 py-2 text-slate-200 text-xs focus:outline-none focus:border-violet-500">
 								{#each [128, 256, 512, 1024] as s}<option value={s}>{s}px</option>{/each}
 							</select>
-							<button onclick={downloadPng} class="flex-1 px-4 py-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-slate-100 rounded-lg text-sm transition-colors">{$t('svgViewer').downloadPng}</button>
+							<button onclick={downloadPng} class="flex-1 px-4 py-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-slate-100 rounded-md text-base transition-colors">{$t('svgViewer').downloadPng}</button>
 						</div>
 					</div>
 				</div>

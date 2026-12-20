@@ -62,7 +62,7 @@
 			<div>
 				<div class="flex items-center justify-between mb-2">
 					<span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">{$t('cssGrid').template}</span>
-					<button onclick={addCol} class="text-xs px-2.5 py-1 rounded-lg bg-violet-700 hover:bg-violet-800 text-white transition-colors">{$t('cssGrid').addCol}</button>
+					<button onclick={addCol} class="text-xs px-2.5 py-1 rounded-md bg-violet-700 hover:bg-violet-800 text-white transition-colors">{$t('cssGrid').addCol}</button>
 				</div>
 				<div class="space-y-2">
 					{#each colTemplate as tpl, i}
@@ -71,7 +71,7 @@
 							<select
 								value={tpl}
 								onchange={(e) => setTemplate(i, (e.target as HTMLSelectElement).value)}
-								class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-200 text-xs font-mono focus:outline-none focus:border-violet-500"
+								class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-2 py-1.5 text-slate-200 text-xs font-mono focus:outline-none focus:border-violet-500"
 							>
 								{#each templatePresets as p}<option value={p}>{p}</option>{/each}
 							</select>
@@ -79,7 +79,7 @@
 								type="text"
 								value={tpl}
 								oninput={(e) => setTemplate(i, (e.target as HTMLInputElement).value)}
-								class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500"
+								class="w-24 bg-slate-900 border border-slate-700 rounded-md px-2 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500"
 							/>
 							{#if colTemplate.length > 1}
 								<button onclick={() => removeCol(i)} class="text-xs text-red-300 hover:text-red-200 transition-colors">{$t('cssGrid').removeCol}</button>
@@ -108,6 +108,6 @@
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">{$t('cssGrid').output}</h2>
 			<button onclick={copy} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{copied ? $t('cssGrid').copied : $t('cssGrid').copy}</button>
 		</div>
-		<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm font-mono overflow-x-auto">{css}</pre>
+		<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base font-mono overflow-x-auto">{css}</pre>
 	</div>
 </div>

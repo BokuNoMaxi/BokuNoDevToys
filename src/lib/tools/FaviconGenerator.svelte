@@ -118,8 +118,8 @@
 
 			<!-- Mode toggle -->
 			<div class="flex gap-2">
-				<button onclick={() => mode = 'text'} class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {mode === 'text' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">Text / Emoji</button>
-				<button onclick={() => mode = 'image'} class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {mode === 'image' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">Bild hochladen</button>
+				<button onclick={() => mode = 'text'} class="px-4 py-2 rounded-md text-base font-medium transition-colors {mode === 'text' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">Text / Emoji</button>
+				<button onclick={() => mode = 'image'} class="px-4 py-2 rounded-md text-base font-medium transition-colors {mode === 'image' ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">Bild hochladen</button>
 			</div>
 
 			{#if mode === 'text'}
@@ -131,7 +131,7 @@
 						bind:value={textInput}
 						placeholder={$t('faviconGen').textPlaceholder}
 						maxlength="2"
-						class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 font-mono text-2xl text-center focus:outline-none focus:border-violet-500 tracking-widest"
+						class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 font-mono text-2xl text-center focus:outline-none focus:border-violet-500 tracking-widest"
 					/>
 				</div>
 
@@ -144,7 +144,7 @@
 					<label class="block text-xs text-slate-300 mb-1.5">{$t('faviconGen').fgColor}</label>
 					<div class="flex gap-2">
 						<input type="color" bind:value={fgColor} class="h-10 w-12 rounded border border-slate-600 bg-slate-900 p-0.5 cursor-pointer" />
-						<input type="text" bind:value={fgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-2.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
+						<input type="text" bind:value={fgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-2 py-2.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
 					</div>
 				</div>
 
@@ -152,7 +152,7 @@
 				<!-- Image upload -->
 				<div>
 					<label
-						class="flex flex-col items-center justify-center gap-2 w-full h-24 bg-slate-900 border-2 border-dashed border-slate-600 hover:border-violet-500 rounded-lg cursor-pointer transition-colors"
+						class="flex flex-col items-center justify-center gap-2 w-full h-24 bg-slate-900 border-2 border-dashed border-slate-600 hover:border-violet-500 rounded-md cursor-pointer transition-colors"
 						ondragover={(e) => e.preventDefault()}
 						ondrop={handleDrop}
 					>
@@ -166,7 +166,7 @@
 					<span class="block text-xs text-slate-300 mb-2">Skalierung</span>
 					<div class="flex gap-2">
 						{#each [['contain', 'Contain'], ['cover', 'Cover']] as [v, label]}
-							<button onclick={() => imageFit = v as 'contain' | 'cover'} class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {imageFit === v ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
+							<button onclick={() => imageFit = v as 'contain' | 'cover'} class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors {imageFit === v ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
 						{/each}
 					</div>
 				</div>
@@ -178,7 +178,7 @@
 					<label class="block text-xs text-slate-300 mb-1.5">{$t('faviconGen').bgColor}</label>
 					<div class="flex gap-2">
 						<input type="color" bind:value={bgColor} class="h-10 w-12 rounded border border-slate-600 bg-slate-900 p-0.5 cursor-pointer" />
-						<input type="text" bind:value={bgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-2.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
+						<input type="text" bind:value={bgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-2 py-2.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
 					</div>
 				</div>
 				<div>
@@ -192,7 +192,7 @@
 				<span class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('faviconGen').download}</span>
 				<div class="flex gap-2 flex-wrap">
 					{#each sizes as s}
-						<button onclick={() => download(s)} class="px-4 py-2 bg-slate-900 hover:bg-slate-700 text-slate-300 hover:text-slate-100 rounded-lg text-sm font-mono transition-colors border border-slate-700 hover:border-slate-500">
+						<button onclick={() => download(s)} class="px-4 py-2 bg-slate-900 hover:bg-slate-700 text-slate-300 hover:text-slate-100 rounded-md text-base font-mono transition-colors border border-slate-700 hover:border-slate-500">
 							{s}×{s}
 						</button>
 					{/each}
@@ -203,7 +203,7 @@
 		<!-- Preview -->
 		<div class="bg-slate-800 rounded-xl p-6 flex flex-col items-center justify-center gap-6">
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider self-start">{$t('faviconGen').preview}</h2>
-			<canvas bind:this={previewCanvas} style="width:128px;height:128px;image-rendering:pixelated;" class="rounded-lg shadow-xl"></canvas>
+			<canvas bind:this={previewCanvas} style="width:128px;height:128px;image-rendering:pixelated;" class="rounded-md shadow-xl"></canvas>
 			<div class="flex items-end gap-4">
 				{#each [0, 1, 2] as idx}
 					<div class="flex flex-col items-center gap-1">

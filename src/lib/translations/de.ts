@@ -72,6 +72,10 @@ const de: Translations = {
     noResults: 'Keine Tools gefunden.',
   },
   nav: {
+    navigation: 'Navigation',
+    menu: 'Menü',
+    language: 'Sprache',
+    mobileHeader: 'Kopfzeile',
     notFound: 'Tool nicht gefunden',
     goToDatetime: 'Zum DateTime Converter',
     searchLabel: 'Tools durchsuchen',
@@ -336,6 +340,7 @@ const de: Translations = {
     popout: 'In Fenster öffnen',
   },
   passwordGen: {
+    results: 'Passwörter',
     length: 'Länge',
     uppercase: 'Großbuchstaben (A–Z)',
     lowercase: 'Kleinbuchstaben (a–z)',

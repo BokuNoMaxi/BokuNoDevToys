@@ -38,7 +38,7 @@
 			<span class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('sqlFormatter').dialect}</span>
 			<div class="flex flex-wrap gap-2">
 				{#each dialects as [d, label]}
-					<button onclick={() => dialect = d} class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {dialect === d ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
+					<button onclick={() => dialect = d} class="px-4 py-2 rounded-md text-base font-medium transition-colors {dialect === d ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
 				{/each}
 			</div>
 		</div>
@@ -50,7 +50,7 @@
 				bind:value={input}
 				placeholder={$t('sqlFormatter').placeholder}
 				rows="10"
-				class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 font-mono text-sm placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
+				class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 font-mono text-base placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
 				spellcheck="false"
 			></textarea>
 			{#if input}
@@ -70,13 +70,13 @@
 			{/if}
 		</div>
 		{#if result.error}
-			<p class="text-red-300 text-sm mb-2">{$t('sqlFormatter').error}: {result.error}</p>
+			<p class="text-red-300 text-base mb-2">{$t('sqlFormatter').error}: {result.error}</p>
 		{/if}
 		{#if result.output}
-			<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm font-mono overflow-x-auto whitespace-pre max-h-96 overflow-y-auto">{result.output}</pre>
+			<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base font-mono overflow-x-auto whitespace-pre max-h-96 overflow-y-auto">{result.output}</pre>
 		{:else if !result.error}
-			<div class="bg-slate-900 rounded-lg px-4 py-8 flex items-center justify-center">
-				<p class="text-slate-300 text-sm">{$t('sqlFormatter').empty}</p>
+			<div class="bg-slate-900 rounded-md px-4 py-8 flex items-center justify-center">
+				<p class="text-slate-300 text-base">{$t('sqlFormatter').empty}</p>
 			</div>
 		{/if}
 	</div>

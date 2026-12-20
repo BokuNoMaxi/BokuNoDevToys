@@ -44,6 +44,13 @@ Definiert in `src/routes/layout.css` (`@theme`, Tailwind v4 — eine `tailwind.c
 - **Zweitakzent** `#F59E0B` = `amber-500` / `--color-accent-secondary`: globaler Tastatur-Fokusring (7,83:1 auf dem Grund); Textlinks in Fließtext-Seiten als `text-amber-400` (10,07:1).
 - **Schrift**: Inter (selbst gehostet über `@fontsource-variable/inter`, die CSP erlaubt nur `font-src 'self'`).
 
+### Gestaltungsregeln (aus den Design-Notizen im Obsidian-Vault, `Knowledge/Frontend/Design/`)
+- **Schriftgrößen**: nur `text-xs` (13 px, Labels/Metadaten), `text-base` (16 px, Inhalt und Eingabefelder), `text-xl` (20), `text-2xl` (25), `text-3xl` (31). Die übrigen Tailwind-Größen sind in `layout.css` abgeschaltet.
+- **Rundungen**: Karten/Dialoge `rounded-xl` (12 px), alles in einer Karte `rounded-md` (6 px), kleine Teile darin `rounded`, Pillen/Kreise `rounded-full`.
+- **Farben**: keine Abstufungen über Deckkraft (`bg-violet-700/20`, `opacity-40`), sondern feste Stufen (z. B. `bg-violet-950`, `disabled:bg-slate-700 disabled:text-slate-200`). Statusfarben (Rot, Grün, Amber) nur für Status.
+- **Weglassen**: keine Emojis als Icons, keine Rahmen um Flächen, die schon einen Hintergrund haben, keine Leuchteffekte, keine Bewegung außer Farbwechsel (`transition-colors`).
+- **Seitenleiste**: alle Texte auf einer linken Linie (`px-4`), Hover-Zeilen mit `-mx-2 px-2`, Pfeile rechts. Neues dort auf diese Linien setzen.
+
 ### Farbkontrast (WCAG AAA — Pflicht)
 - Normaler Text (< 18pt / < 14pt bold): Kontrastverhältnis **mindestens 7:1**
 - Großer Text (≥ 18pt / ≥ 14pt bold): Kontrastverhältnis mindestens 4.5:1

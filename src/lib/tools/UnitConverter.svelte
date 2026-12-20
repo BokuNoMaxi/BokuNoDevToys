@@ -36,22 +36,22 @@
 			<div>
 				<label class="block text-xs text-slate-300 mb-1.5">Base Font Size</label>
 				<div class="flex items-center gap-2">
-					<input type="number" bind:value={baseFontSize} min="1" max="32" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500" />
-					<span class="text-slate-300 text-sm">px</span>
+					<input type="number" bind:value={baseFontSize} min="1" max="32" class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500" />
+					<span class="text-slate-300 text-base">px</span>
 				</div>
 			</div>
 			<div>
 				<label class="block text-xs text-slate-300 mb-1.5">Viewport Breite</label>
 				<div class="flex items-center gap-2">
-					<input type="number" bind:value={viewportW} min="320" max="3840" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500" />
-					<span class="text-slate-300 text-sm">px</span>
+					<input type="number" bind:value={viewportW} min="320" max="3840" class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500" />
+					<span class="text-slate-300 text-base">px</span>
 				</div>
 			</div>
 			<div>
 				<label class="block text-xs text-slate-300 mb-1.5">Viewport Höhe</label>
 				<div class="flex items-center gap-2">
-					<input type="number" bind:value={viewportH} min="320" max="2160" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500" />
-					<span class="text-slate-300 text-sm">px</span>
+					<input type="number" bind:value={viewportH} min="320" max="2160" class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500" />
+					<span class="text-slate-300 text-base">px</span>
 				</div>
 			</div>
 		</div>
@@ -65,11 +65,11 @@
 				type="number"
 				bind:value={inputValue}
 				placeholder="16"
-				class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500"
+				class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500"
 			/>
 			<div class="flex gap-1.5 flex-wrap">
 				{#each units as u}
-					<button onclick={() => inputUnit = u} class="px-3 py-2 rounded-lg text-xs font-mono transition-colors {inputUnit === u ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{u}</button>
+					<button onclick={() => inputUnit = u} class="px-3 py-2 rounded-md text-xs font-mono transition-colors {inputUnit === u ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{u}</button>
 				{/each}
 			</div>
 		</div>
@@ -79,10 +79,10 @@
 				{#each results as r}
 					<button
 						onclick={() => copy(r.unit, r.value)}
-						class="flex flex-col gap-0.5 bg-slate-900 rounded-lg px-3 py-2.5 text-left hover:bg-slate-700 transition-colors group {r.unit === inputUnit ? 'ring-1 ring-violet-500/50' : ''}"
+						class="flex flex-col gap-0.5 bg-slate-900 rounded-md px-3 py-2.5 text-left hover:bg-slate-700 transition-colors group {r.unit === inputUnit ? 'ring-1 ring-violet-700' : ''}"
 					>
 						<span class="text-xs text-slate-300 group-hover:text-white transition-colors">{r.unit}</span>
-						<span class="font-mono text-sm text-emerald-400 group-hover:text-emerald-300 transition-colors">{r.value}<span class="text-slate-300 group-hover:text-white">{r.unit}</span></span>
+						<span class="font-mono text-base text-emerald-400 group-hover:text-emerald-300 transition-colors">{r.value}<span class="text-slate-300 group-hover:text-white">{r.unit}</span></span>
 						<span class="text-xs text-slate-300 group-hover:text-white transition-colors">{copiedUnit === r.unit ? 'Kopiert!' : 'Klicken zum Kopieren'}</span>
 					</button>
 				{/each}

@@ -76,7 +76,7 @@
 					value={pickerValue}
 					oninput={(e) => setBrand((e.target as HTMLInputElement).value)}
 					aria-label={$t('colorScale').pickerAria}
-					class="h-11 w-12 shrink-0 rounded-lg cursor-pointer border border-slate-600 bg-slate-900 p-0.5"
+					class="h-11 w-12 shrink-0 rounded-md cursor-pointer border border-slate-600 bg-slate-900 p-0.5"
 				/>
 				<input
 					id="cs-input"
@@ -86,12 +86,12 @@
 					aria-describedby="cs-input-hint"
 					aria-invalid={invalid}
 					placeholder={$t('colorScale').placeholder}
-					class="flex-1 min-w-[10rem] bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500"
+					class="flex-1 min-w-[10rem] bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500"
 					spellcheck="false"
 					autocomplete="off"
 				/>
 				{#if hasEyeDropper}
-					<button type="button" onclick={pickFromScreen} class="shrink-0 px-3 py-2.5 rounded-lg text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors">
+					<button type="button" onclick={pickFromScreen} class="shrink-0 px-3 py-2.5 rounded-md text-base bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors">
 						{$t('colorScale').eyedropper}
 					</button>
 				{/if}
@@ -100,7 +100,7 @@
 		</div>
 
 		{#if invalid}
-			<p class="text-red-300 text-sm" role="alert">{$t('colorScale').invalid}</p>
+			<p class="text-red-300 text-base" role="alert">{$t('colorScale').invalid}</p>
 		{/if}
 
 		<div>
@@ -129,12 +129,12 @@
 			</h2>
 			<ul class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
 				{#each [scale.brand, ...scale.steps] as step (step.name)}
-					<li class="bg-slate-900 rounded-lg overflow-hidden">
+					<li class="bg-slate-900 rounded-md overflow-hidden">
 						<div class="h-16" style="background:{step.hex}" aria-hidden="true"></div>
 						<div class="p-3 space-y-1">
 							<div class="flex items-center justify-between gap-2">
-								<span class="font-semibold text-slate-200 text-sm">{step.name === 'brand' ? $t('colorScale').brand : step.name}</span>
-								<span class="font-mono text-sm text-emerald-400">{step.hex}</span>
+								<span class="font-semibold text-slate-200 text-base">{step.name === 'brand' ? $t('colorScale').brand : step.name}</span>
+								<span class="font-mono text-base text-emerald-400">{step.hex}</span>
 							</div>
 							<p class="text-xs text-slate-300">{$t('colorScale').usageLabel}: {usage(step)}</p>
 							<p class="text-xs text-slate-300">{$t('colorScale').contrastWhite}: <span class="font-mono">{step.contrastWhite.toFixed(2)}:1</span></p>
@@ -155,25 +155,25 @@
 
 		<div class="bg-slate-800 rounded-xl p-6 space-y-4">
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">{$t('colorScale').previewTitle}</h2>
-			<div class="bg-white rounded-lg p-5 grid grid-cols-1 sm:grid-cols-2 gap-5" aria-hidden="true" inert>
+			<div class="bg-white rounded-md p-5 grid grid-cols-1 sm:grid-cols-2 gap-5" aria-hidden="true" inert>
 				<div class="space-y-1.5">
 					<p class="text-xs text-slate-600">{$t('colorScale').previewButton}</p>
 					<div class="flex flex-wrap gap-2">
-						<span class="inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white" style="background:{scale.steps[4].hex}">{$t('colorScale').previewButton}</span>
-						<span class="inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white" style="background:{scale.steps[5].hex}">{$t('colorScale').previewButtonHover}</span>
+						<span class="inline-block rounded-md px-4 py-2 text-base font-semibold text-white" style="background:{scale.steps[4].hex}">{$t('colorScale').previewButton}</span>
+						<span class="inline-block rounded-md px-4 py-2 text-base font-semibold text-white" style="background:{scale.steps[5].hex}">{$t('colorScale').previewButtonHover}</span>
 					</div>
 				</div>
 				<div class="space-y-1.5">
 					<p class="text-xs text-slate-600">{$t('colorScale').previewLink}</p>
-					<span class="inline-block text-sm underline" style="color:{scale.steps[4].hex}">{$t('colorScale').previewLink}</span>
+					<span class="inline-block text-base underline" style="color:{scale.steps[4].hex}">{$t('colorScale').previewLink}</span>
 				</div>
 				<div class="space-y-1.5">
 					<p class="text-xs text-slate-600">{$t('colorScale').previewNotice}</p>
-					<div class="rounded-lg px-4 py-3 text-sm" style="background:{scale.steps[1].hex};color:{scale.steps[6].hex}">{$t('colorScale').previewNoticeText}</div>
+					<div class="rounded-md px-4 py-3 text-base" style="background:{scale.steps[1].hex};color:{scale.steps[6].hex}">{$t('colorScale').previewNoticeText}</div>
 				</div>
 				<div class="space-y-1.5">
 					<p class="text-xs text-slate-600">{$t('colorScale').previewInput}</p>
-					<div class="rounded-lg border-2 px-3 py-2 text-sm bg-white" style="border-color:{scale.steps[3].hex};color:{scale.steps[6].hex}">{$t('colorScale').previewInputText}</div>
+					<div class="rounded-md border-2 px-3 py-2 text-base bg-white" style="border-color:{scale.steps[3].hex};color:{scale.steps[6].hex}">{$t('colorScale').previewInputText}</div>
 				</div>
 			</div>
 			<p class="text-xs text-slate-300">{$t('colorScale').previewNote}</p>
@@ -188,14 +188,14 @@
 							type="button"
 							onclick={() => (format = f.id)}
 							aria-pressed={format === f.id}
-							class="px-3 py-1.5 rounded-lg text-sm transition-colors {format === f.id ? 'bg-violet-700 text-white' : 'bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white'}"
+							class="px-3 py-1.5 rounded-md text-base transition-colors {format === f.id ? 'bg-violet-700 text-white' : 'bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white'}"
 						>{$t('colorScale')[f.key]}</button>
 					{/each}
 				</div>
 				<button
 					type="button"
 					onclick={() => copy('all', code)}
-					class="ml-auto px-3 py-1.5 rounded-lg text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors"
+					class="ml-auto px-3 py-1.5 rounded-md text-base bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors"
 				>{copiedKey === 'all' ? '✓ ' + $t('colorScale').copied : $t('colorScale').copyAll}</button>
 			</div>
 			<label for="cs-code" class="sr-only">{$t('colorScale').exportCode}</label>
@@ -205,7 +205,7 @@
 				wrap="off"
 				rows="12"
 				value={code}
-				class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500"
+				class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500"
 				spellcheck="false"
 			></textarea>
 		</div>

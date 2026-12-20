@@ -73,9 +73,9 @@
 
 	const statusIcon: Record<Status, string> = { pass: '✓', warn: '!', fail: '✕' };
 	const statusColor: Record<Status, string> = {
-		pass: 'text-emerald-400 bg-emerald-400/10',
-		warn: 'text-amber-400 bg-amber-400/10',
-		fail: 'text-red-300 bg-red-400/10',
+		pass: 'text-emerald-400 bg-emerald-950',
+		warn: 'text-amber-400 bg-amber-950',
+		fail: 'text-red-300 bg-red-950',
 	};
 </script>
 
@@ -88,15 +88,15 @@
 				type="text"
 				bind:value={domainInput}
 				placeholder="example.com"
-				class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500"
+				class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500"
 				onkeydown={(e) => e.key === 'Enter' && analyze()}
 			/>
-			<button onclick={analyze} disabled={fetching} class="px-4 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+			<button onclick={analyze} disabled={fetching} class="px-4 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:bg-slate-700 disabled:text-slate-200 disabled:cursor-not-allowed text-white rounded-md text-base font-medium transition-colors whitespace-nowrap">
 				{fetching ? $t('robotsSitemap').checking : $t('robotsSitemap').check}
 			</button>
 		</div>
 		<p class="text-xs text-slate-300">{$t('robotsSitemap').proxyNote}</p>
-		{#if error}<p class="text-red-300 text-sm">{error}</p>{/if}
+		{#if error}<p class="text-red-300 text-base">{error}</p>{/if}
 	</div>
 
 	{#if robotsFindings}
@@ -108,15 +108,15 @@
 				{/if}
 			</div>
 			{#each robotsFindings as f}
-				<div class="flex items-start gap-3 bg-slate-900 rounded-lg px-4 py-2.5">
+				<div class="flex items-start gap-3 bg-slate-900 rounded-md px-4 py-2.5">
 					<span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 {statusColor[f.status]}">{statusIcon[f.status]}</span>
-					<p class="text-sm text-slate-300">{f.text}</p>
+					<p class="text-base text-slate-300">{f.text}</p>
 				</div>
 			{/each}
 			{#if robotsRaw}
 				<details class="mt-2">
 					<summary class="text-xs text-slate-300 cursor-pointer hover:text-white transition-colors">{$t('robotsSitemap').viewRaw}</summary>
-					<pre class="mt-2 bg-slate-900 rounded-lg px-4 py-3 text-slate-300 text-xs font-mono overflow-x-auto max-h-64 overflow-y-auto whitespace-pre-wrap">{robotsRaw}</pre>
+					<pre class="mt-2 bg-slate-900 rounded-md px-4 py-3 text-slate-300 text-xs font-mono overflow-x-auto max-h-64 overflow-y-auto whitespace-pre-wrap">{robotsRaw}</pre>
 				</details>
 			{/if}
 		</div>
@@ -133,15 +133,15 @@
 				{/if}
 			</div>
 			{#each sitemapFindings as f}
-				<div class="flex items-start gap-3 bg-slate-900 rounded-lg px-4 py-2.5">
+				<div class="flex items-start gap-3 bg-slate-900 rounded-md px-4 py-2.5">
 					<span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 {statusColor[f.status]}">{statusIcon[f.status]}</span>
-					<p class="text-sm text-slate-300">{f.text}</p>
+					<p class="text-base text-slate-300">{f.text}</p>
 				</div>
 			{/each}
 			{#if sitemapRaw}
 				<details class="mt-2">
 					<summary class="text-xs text-slate-300 cursor-pointer hover:text-white transition-colors">{$t('robotsSitemap').viewSitemap}</summary>
-					<pre class="mt-2 bg-slate-900 rounded-lg px-4 py-3 text-slate-300 text-xs font-mono overflow-x-auto max-h-64 overflow-y-auto whitespace-pre-wrap">{sitemapRaw}</pre>
+					<pre class="mt-2 bg-slate-900 rounded-md px-4 py-3 text-slate-300 text-xs font-mono overflow-x-auto max-h-64 overflow-y-auto whitespace-pre-wrap">{sitemapRaw}</pre>
 				</details>
 			{/if}
 		</div>

@@ -18,9 +18,9 @@
 	<div
 		role="region"
 		aria-labelledby="cookie-notice-title"
-		class="fixed z-30 bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-xl shadow-black/30"
+		class="fixed z-30 bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm bg-slate-800 border border-slate-700 rounded-xl p-4"
 	>
-		<h2 id="cookie-notice-title" class="text-sm font-semibold text-slate-100 mb-1">{$t('cookie').title}</h2>
+		<h2 id="cookie-notice-title" class="text-base font-semibold text-slate-100 mb-1">{$t('cookie').title}</h2>
 		<p class="text-xs text-slate-300 mb-3">
 			{$t('cookie').text}
 			<a href="/impressum#datenschutz" class="text-amber-400 hover:text-amber-300 underline">{$t('cookie').more}</a>
@@ -29,12 +29,12 @@
 			<button
 				type="button"
 				onclick={() => choose('analytics')}
-				class="flex-1 text-xs px-3 py-2 rounded-lg bg-violet-700 text-white hover:bg-violet-600 transition-colors"
+				class="flex-1 text-xs px-3 py-2 rounded-md bg-violet-700 text-white hover:bg-violet-600 transition-colors"
 			>{$t('cookie').accept}</button>
 			<button
 				type="button"
 				onclick={() => choose('none')}
-				class="flex-1 text-xs px-3 py-2 rounded-lg bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors"
+				class="flex-1 text-xs px-3 py-2 rounded-md bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors"
 			>{$t('cookie').decline}</button>
 		</div>
 		{#if $consent !== 'unset'}

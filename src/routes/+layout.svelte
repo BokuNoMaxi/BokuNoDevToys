@@ -80,17 +80,9 @@
 		return $page.params.tool ?? '';
 	}
 
-	const catMeta: Record<string, { icon: string; color: string; border: string }> = {
-		dateTime:  { icon: '📅', color: 'text-sky-300', border: 'border-sky-500' },
-		text:      { icon: '📝', color: 'text-emerald-400', border: 'border-emerald-500' },
-		format:    { icon: '🔧', color: 'text-amber-400',   border: 'border-amber-500' },
-		security:  { icon: '🔐', color: 'text-red-300', border: 'border-red-500' },
-		generator: { icon: '⚙️', color: 'text-violet-300', border: 'border-violet-500' },
-		analyzer:  { icon: '🔍', color: 'text-cyan-400',    border: 'border-cyan-500' },
-		frontend:  { icon: '🖼️', color: 'text-pink-300', border: 'border-pink-500' },
-		seo:       { icon: '📈', color: 'text-lime-400',    border: 'border-lime-500' },
-		scraper:   { icon: '⬇️', color: 'text-orange-300', border: 'border-orange-500' },
-	};
+	function onKeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape' && sidebarOpen) sidebarOpen = false;
+	}
 </script>
 
 <svelte:head>
@@ -98,29 +90,34 @@
 	<title>BokuNoDevToys</title>
 </svelte:head>
 
+<svelte:window onkeydown={onKeydown} />
+
+<!--
+	Raster der Seitenleiste (Notiz „Struktur“): alle Texte stehen auf einer linken Linie (px-4 der Leiste),
+	Pfeile auf der rechten Kante. Zeilen mit Hover-Fläche gleichen ihren Innenabstand mit -mx-2 px-2 aus,
+	damit der Text nicht von der Linie rückt. Gruppen unterscheiden sich über Schriftgröße und Gewicht, nicht über Einrückung.
+-->
 <div class="flex h-screen bg-slate-950 text-slate-200 overflow-hidden">
 	{#if sidebarOpen}
-		<div class="fixed inset-0 z-20 bg-black/60 lg:hidden" role="button" tabindex="0"
-			onclick={() => sidebarOpen = false}
-			onkeydown={(e) => e.key === 'Enter' && (sidebarOpen = false)}
-		></div>
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+		<div class="fixed inset-0 z-20 bg-slate-950 lg:hidden" aria-hidden="true" onclick={() => sidebarOpen = false}></div>
 	{/if}
 
-	<aside id="sidebar" aria-label="Navigation" class="
-		fixed lg:static inset-y-0 left-0 z-30 w-64 bg-slate-900 border-r border-slate-800 flex flex-col
-		transform transition-transform duration-200 ease-in-out
-		{sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+	<aside id="sidebar" aria-label={$t('nav').navigation} class="
+		fixed lg:static inset-y-0 left-0 z-30 w-72 max-w-[85%] bg-slate-900 flex flex-col
+		transition-[opacity,visibility] duration-200 motion-reduce:transition-none
+		{sidebarOpen ? '' : 'max-lg:invisible max-lg:opacity-0'}
 	">
-		<div class="px-5 py-5 border-b border-slate-800">
-			<a href="/" class="flex items-center">
-				<img src={logo} alt="BokuNo DevToys" style="width:80%;height:auto;margin:auto;max-height:50px;" />
+		<div class="px-4 pt-5 pb-4">
+			<a href="/" class="inline-block" onclick={() => sidebarOpen = false}>
+				<img src={logo} alt="BokuNo DevToys" width="130" height="47" />
 			</a>
 		</div>
 
-		<div class="px-3 pt-3">
+		<div class="px-4 pb-2">
 			<label for="nav-search" class="sr-only">{$t('nav').searchLabel}</label>
 			<div class="relative">
-				<svg class="w-3.5 h-3.5 text-slate-300 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+				<svg class="w-4 h-4 text-slate-300 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
 				</svg>
 				<input
@@ -128,152 +125,118 @@
 					type="text"
 					bind:value={navQuery}
 					placeholder={$t('nav').searchPlaceholder}
-					class="w-full bg-slate-800 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-slate-200 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-xs"
+					class="w-full bg-slate-800 border border-slate-700 rounded-md pl-9 pr-3 py-1.5 text-slate-200 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-base"
 				/>
 			</div>
 		</div>
 
-		<nav class="flex-1 overflow-y-auto py-2 px-2" aria-label="Tools" aria-live="polite">
+		<nav class="flex-1 overflow-y-auto px-4 py-2" aria-label="Tools" aria-live="polite">
 			{#if filteredFavoriteTools.length > 0}
 				{@const isFavoritesOpen = navQuery.trim() ? true : openCats.has(FAVORITES_KEY)}
-				<div class="mb-1">
+				<div class="mb-4">
 					<button
 						onclick={() => toggleCat(FAVORITES_KEY)}
 						aria-expanded={isFavoritesOpen}
-						class="w-full flex items-center gap-2 px-2 py-2 rounded-lg transition-colors group hover:bg-slate-800/40"
+						class="-mx-2 px-2 w-[calc(100%+1rem)] grid grid-cols-[minmax(0,1fr)_1rem] items-center gap-2 py-1.5 rounded-md text-left hover:bg-slate-800 transition-colors"
 					>
-						<span class="text-base leading-none text-amber-400" aria-hidden="true">★</span>
-						<span class="flex-1 text-left text-xs font-bold uppercase tracking-widest text-amber-400">
-							{$t('nav').favoritesTitle}
-						</span>
-						<svg class="w-3 h-3 shrink-0 transition-transform duration-200 {isFavoritesOpen ? 'rotate-180' : ''} text-slate-300 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+						<span class="text-xs font-semibold uppercase tracking-wider text-amber-400">{$t('nav').favoritesTitle}</span>
+						<svg class="w-4 h-4 text-slate-300 {isFavoritesOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
 						</svg>
 					</button>
-
 					{#if isFavoritesOpen}
-						<div class="ml-3 mt-0.5 mb-2 border-l-2 border-amber-500/60 pl-2">
+						<ul>
 							{#each filteredFavoriteTools as tool}
-								<a
-									href="/tools/{tool.id}"
-									onclick={() => sidebarOpen = false}
-									class="flex items-center gap-2 px-2 py-1.5 rounded-md text-sm transition-colors mb-0.5
-										{currentTool() === tool.id
-											? 'bg-violet-700/20 text-violet-300 font-medium'
-											: 'text-slate-300 hover:text-slate-100 hover:bg-slate-800/60'}"
-								>
-									{($t('tools') as Record<string, {name: string} | undefined>)[tool.id]?.name ?? tool.id}
-								</a>
+								<li>
+									<a
+										href="/tools/{tool.id}"
+										onclick={() => sidebarOpen = false}
+										aria-current={currentTool() === tool.id ? 'page' : undefined}
+										class="-mx-2 px-2 block py-1 rounded-md text-base transition-colors
+											{currentTool() === tool.id
+												? 'bg-violet-950 text-violet-200 font-medium'
+												: 'text-slate-300 hover:text-white hover:bg-slate-800'}"
+									>{($t('tools') as Record<string, {name: string} | undefined>)[tool.id]?.name ?? tool.id}</a>
+								</li>
 							{/each}
-						</div>
+						</ul>
 					{/if}
 				</div>
 			{/if}
 			{#if navQuery.trim() && filteredNavCategories.length === 0 && filteredFavoriteTools.length === 0}
-				<p class="px-2 py-2 text-xs text-slate-300">{$t('nav').noResults}</p>
+				<p class="py-2 text-base text-slate-300">{$t('nav').noResults}</p>
 			{/if}
 			{#each filteredNavCategories as category}
 				{@const isOpen = navQuery.trim() ? true : openCats.has(category.key)}
 				{@const hasActive = category.tools.some(t => t.id === currentTool())}
-				{@const meta = catMeta[category.key] ?? { icon: '•', color: 'text-slate-300', border: 'border-slate-500' }}
-				<div class="mb-1">
-					<!-- Category header -->
+				<div class="mb-4">
 					<button
 						onclick={() => toggleCat(category.key)}
 						aria-expanded={isOpen}
-						class="w-full flex items-center gap-2 px-2 py-2 rounded-lg transition-colors group
-							{hasActive ? 'bg-slate-800/60' : 'hover:bg-slate-800/40'}"
+						class="-mx-2 px-2 w-[calc(100%+1rem)] grid grid-cols-[minmax(0,1fr)_1rem] items-center gap-2 py-1.5 rounded-md text-left hover:bg-slate-800 transition-colors"
 					>
-						<span class="text-base leading-none">{meta.icon}</span>
-						<span class="flex-1 text-left text-xs font-bold uppercase tracking-widest
-							{hasActive ? meta.color : 'text-slate-300 group-hover:text-white'}">
-							{$t('cats')[category.key]}
-						</span>
-						<svg class="w-3 h-3 shrink-0 transition-transform duration-200 {isOpen ? 'rotate-180' : ''} text-slate-300 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+						<span class="text-xs font-semibold uppercase tracking-wider {hasActive ? 'text-violet-300' : 'text-slate-300'}">{$t('cats')[category.key]}</span>
+						<svg class="w-4 h-4 text-slate-300 {isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
 						</svg>
 					</button>
-
-					<!-- Tool list -->
 					{#if isOpen}
-						<div class="ml-3 mt-0.5 mb-2 border-l-2 {hasActive ? meta.border : 'border-slate-700/60'} pl-2">
+						<ul>
 							{#each category.tools as tool}
-								<a
-									href="/tools/{tool.id}"
-									onclick={() => sidebarOpen = false}
-									class="flex items-center gap-2 px-2 py-1.5 rounded-md text-sm transition-colors mb-0.5
-										{currentTool() === tool.id
-											? 'bg-violet-700/20 text-violet-300 font-medium'
-											: 'text-slate-300 hover:text-slate-100 hover:bg-slate-800/60'}"
-								>
-									{($t('tools') as Record<string, {name: string} | undefined>)[tool.id]?.name ?? tool.id}
-								</a>
+								<li>
+									<a
+										href="/tools/{tool.id}"
+										onclick={() => sidebarOpen = false}
+										aria-current={currentTool() === tool.id ? 'page' : undefined}
+										class="-mx-2 px-2 block py-1 rounded-md text-base transition-colors
+											{currentTool() === tool.id
+												? 'bg-violet-950 text-violet-200 font-medium'
+												: 'text-slate-300 hover:text-white hover:bg-slate-800'}"
+									>{($t('tools') as Record<string, {name: string} | undefined>)[tool.id]?.name ?? tool.id}</a>
+								</li>
 							{/each}
-						</div>
+						</ul>
 					{/if}
 				</div>
 			{/each}
 		</nav>
 
-		<div class="px-5 py-4 border-t border-slate-800 flex items-center justify-between">
-			<div class="flex items-center gap-3">
-				<a href="https://bokunocompany.at" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-slate-100 transition-colors" aria-label="bokunocompany.at">
-					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-						<circle cx="12" cy="12" r="10"/>
-						<path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-					</svg>
-				</a>
-				<a href="https://github.com/BokuNoMaxi/BokuNoDevToys" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-slate-100 transition-colors">
-					{$t('footer').sourceCode}
-				</a>
+		<div class="px-4 pt-4 pb-5 bg-slate-950 space-y-3">
+			<div class="flex items-center justify-between gap-2">
+				<span id="lang-label" class="text-xs text-slate-300">{$t('nav').language}</span>
+				<div class="flex gap-1" role="group" aria-labelledby="lang-label">
+					<button onclick={() => lang.set('en')} aria-pressed={$lang === 'en'} aria-label="English" class="text-xs px-2 py-1 rounded-md transition-colors {$lang === 'en' ? 'bg-violet-700 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}">EN</button>
+					<button onclick={() => lang.set('de')} aria-pressed={$lang === 'de'} aria-label="Deutsch" class="text-xs px-2 py-1 rounded-md transition-colors {$lang === 'de' ? 'bg-violet-700 text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800'}">DE</button>
+				</div>
 			</div>
-			<div class="flex gap-1" role="group" aria-label="Language">
-				<button
-					onclick={() => lang.set('en')}
-					aria-pressed={$lang === 'en'}
-					aria-label="English"
-					class="text-xs px-2 py-1 rounded transition-colors {$lang === 'en' ? 'bg-violet-700 text-white' : 'text-slate-300 hover:text-slate-100'}"
-				>EN</button>
-				<button
-					onclick={() => lang.set('de')}
-					aria-pressed={$lang === 'de'}
-					aria-label="Deutsch"
-					class="text-xs px-2 py-1 rounded transition-colors {$lang === 'de' ? 'bg-violet-700 text-white' : 'text-slate-300 hover:text-slate-100'}"
-				>DE</button>
-			</div>
+			<ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+				<li><a href="https://github.com/BokuNoMaxi/BokuNoDevToys" target="_blank" rel="noopener noreferrer" class="hover:text-white underline-offset-2 hover:underline">{$t('footer').sourceCode}</a></li>
+				<li><a href="/mcp-connector" class="hover:text-white underline-offset-2 hover:underline">{$t('footer').mcp}</a></li>
+				<li><a href="/impressum" class="hover:text-white underline-offset-2 hover:underline">Impressum / Legal</a></li>
+				<li><button id="cookie-settings-button" type="button" onclick={() => consentActions.reopen()} class="hover:text-white underline-offset-2 hover:underline">{$t('footer').cookieSettings}</button></li>
+				<li><a href="https://bokunocompany.at" target="_blank" rel="noopener noreferrer" class="hover:text-white underline-offset-2 hover:underline">bokunocompany.at</a></li>
+			</ul>
+			<p class="text-xs text-slate-300">&copy; {new Date().getFullYear()} BokuNoDevToys · <span class="font-mono">{commitHash}</span></p>
 		</div>
-		<p class="px-5 pb-4 text-xs text-slate-300 text-center">
-			BokuNoDevToys &copy; {new Date().getFullYear()} • <span title="Git commit hash" class="font-mono">{commitHash}</span>
-			<br />
-			<a href="https://github.com/BokuNoMaxi/BokuNoDevToys" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors">
-				{$t('footer').sourceCode}
-			</a>
-			<span class="text-slate-300 mx-1" aria-hidden="true">•</span>
-			<a href="/mcp-connector" class="text-slate-300 hover:text-white transition-colors">{$t('footer').mcp}</a>
-			<span class="text-slate-300 mx-1" aria-hidden="true">•</span>
-			<a href="/impressum" class="text-slate-300 hover:text-white transition-colors">Impressum / Legal</a>
-			<span class="text-slate-300 mx-1" aria-hidden="true">•</span>
-			<button id="cookie-settings-button" type="button" onclick={() => consentActions.reopen()} class="text-slate-300 hover:text-white transition-colors">{$t('footer').cookieSettings}</button>
-		</p>
 	</aside>
 
 	<div class="flex-1 flex flex-col min-w-0">
-		<header class="lg:hidden flex items-center gap-3 px-4 py-3 border-b border-slate-800 bg-slate-900" aria-label="Mobile Navigation">
+		<header class="lg:hidden flex items-center gap-4 px-4 py-2 bg-slate-900" aria-label={$t('nav').mobileHeader}>
 			<button
 				onclick={() => sidebarOpen = !sidebarOpen}
 				aria-expanded={sidebarOpen}
 				aria-controls="sidebar"
-				aria-label="Toggle menu"
-				class="text-slate-300 hover:text-slate-100"
+				class="flex items-center gap-2 px-2 py-2 -mx-2 rounded-md text-base text-slate-200 hover:bg-slate-800 hover:text-white"
 			>
-				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
 				</svg>
+				{$t('nav').menu}
 			</button>
-			<img src={logo} alt="BokuNo DevToys" style="width:80%;height:auto;margin:auto;max-height:50px;" />
-			<div class="ml-auto flex gap-1" role="group" aria-label="Language">
-				<button onclick={() => lang.set('en')} aria-pressed={$lang === 'en'} aria-label="English" class="text-xs px-2 py-1 rounded transition-colors {$lang === 'en' ? 'bg-violet-700 text-white' : 'text-slate-300'}">EN</button>
-				<button onclick={() => lang.set('de')} aria-pressed={$lang === 'de'} aria-label="Deutsch" class="text-xs px-2 py-1 rounded transition-colors {$lang === 'de' ? 'bg-violet-700 text-white' : 'text-slate-300'}">DE</button>
+			<a href="/" class="shrink-0"><img src={logo} alt="BokuNo DevToys" width="100" height="36" /></a>
+			<div class="ml-auto flex gap-1" role="group" aria-label={$t('nav').language}>
+				<button onclick={() => lang.set('en')} aria-pressed={$lang === 'en'} aria-label="English" class="text-xs px-2 py-1 rounded-md transition-colors {$lang === 'en' ? 'bg-violet-700 text-white' : 'text-slate-300'}">EN</button>
+				<button onclick={() => lang.set('de')} aria-pressed={$lang === 'de'} aria-label="Deutsch" class="text-xs px-2 py-1 rounded-md transition-colors {$lang === 'de' ? 'bg-violet-700 text-white' : 'text-slate-300'}">DE</button>
 			</div>
 		</header>
 

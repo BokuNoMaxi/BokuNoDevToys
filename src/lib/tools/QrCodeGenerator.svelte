@@ -65,7 +65,7 @@
 				<span class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('qrCode').type}</span>
 				<div class="flex flex-wrap gap-2">
 					{#each types as [k, label]}
-						<button onclick={() => { qrType = k; generated = false; }} class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors {qrType === k ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
+						<button onclick={() => { qrType = k; generated = false; }} class="px-3 py-1.5 rounded-md text-base font-medium transition-colors {qrType === k ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
 					{/each}
 				</div>
 			</div>
@@ -75,38 +75,38 @@
 				{#if qrType === 'url'}
 					<div>
 						<label class="block text-xs text-slate-300 mb-1.5">URL</label>
-						<input type="url" bind:value={urlVal} placeholder={$t('qrCode').urlPlaceholder} class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-violet-500" />
+						<input type="url" bind:value={urlVal} placeholder={$t('qrCode').urlPlaceholder} class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 text-base focus:outline-none focus:border-violet-500" />
 					</div>
 				{:else if qrType === 'text'}
 					<div>
 						<label class="block text-xs text-slate-300 mb-1.5">Text</label>
-						<textarea bind:value={textVal} placeholder={$t('qrCode').textPlaceholder} rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-violet-500 resize-y"></textarea>
+						<textarea bind:value={textVal} placeholder={$t('qrCode').textPlaceholder} rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 text-base focus:outline-none focus:border-violet-500 resize-y"></textarea>
 					</div>
 				{:else if qrType === 'email'}
 					<div>
 						<label class="block text-xs text-slate-300 mb-1.5">E-Mail</label>
-						<input type="email" bind:value={emailVal} placeholder={$t('qrCode').emailPlaceholder} class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-violet-500" />
+						<input type="email" bind:value={emailVal} placeholder={$t('qrCode').emailPlaceholder} class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 text-base focus:outline-none focus:border-violet-500" />
 					</div>
 				{:else if qrType === 'phone'}
 					<div>
 						<label class="block text-xs text-slate-300 mb-1.5">{$t('qrCode').typePhone}</label>
-						<input type="tel" bind:value={phoneVal} placeholder={$t('qrCode').phonePlaceholder} class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-violet-500" />
+						<input type="tel" bind:value={phoneVal} placeholder={$t('qrCode').phonePlaceholder} class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 text-base focus:outline-none focus:border-violet-500" />
 					</div>
 				{:else if qrType === 'wifi'}
 					<div class="space-y-2">
 						<div>
 							<label class="block text-xs text-slate-300 mb-1">{$t('qrCode').ssid}</label>
-							<input type="text" bind:value={wifiSsid} placeholder="MyNetwork" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-violet-500" />
+							<input type="text" bind:value={wifiSsid} placeholder="MyNetwork" class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 text-base focus:outline-none focus:border-violet-500" />
 						</div>
 						<div>
 							<label class="block text-xs text-slate-300 mb-1">{$t('qrCode').password}</label>
-							<input type="text" bind:value={wifiPass} placeholder="password" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-violet-500" />
+							<input type="text" bind:value={wifiPass} placeholder="password" class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 text-base focus:outline-none focus:border-violet-500" />
 						</div>
 						<div>
 							<span class="block text-xs text-slate-300 mb-1">{$t('qrCode').encryption}</span>
 							<div class="flex gap-2">
 								{#each ['WPA', 'WEP', 'nopass'] as enc}
-									<button onclick={() => wifiEnc = enc as 'WPA' | 'WEP' | 'nopass'} class="px-3 py-1.5 rounded-lg text-xs font-mono transition-colors {wifiEnc === enc ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{enc}</button>
+									<button onclick={() => wifiEnc = enc as 'WPA' | 'WEP' | 'nopass'} class="px-3 py-1.5 rounded-md text-xs font-mono transition-colors {wifiEnc === enc ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{enc}</button>
 								{/each}
 							</div>
 						</div>
@@ -124,7 +124,7 @@
 					<span class="block text-xs text-slate-300 mb-1.5">{$t('qrCode').errorLevel}</span>
 					<div class="flex gap-1">
 						{#each errorLevels as lvl}
-							<button onclick={() => errorLevel = lvl} class="px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors {errorLevel === lvl ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{lvl}</button>
+							<button onclick={() => errorLevel = lvl} class="px-2.5 py-1.5 rounded-md text-xs font-mono transition-colors {errorLevel === lvl ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{lvl}</button>
 						{/each}
 					</div>
 				</div>
@@ -132,31 +132,31 @@
 					<label class="block text-xs text-slate-300 mb-1.5">{$t('qrCode').fgColor}</label>
 					<div class="flex gap-2">
 						<input type="color" bind:value={fgColor} class="h-9 w-10 rounded border border-slate-600 bg-slate-900 p-0.5 cursor-pointer" />
-						<input type="text" bind:value={fgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
+						<input type="text" bind:value={fgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-2 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
 					</div>
 				</div>
 				<div>
 					<label class="block text-xs text-slate-300 mb-1.5">{$t('qrCode').bgColor}</label>
 					<div class="flex gap-2">
 						<input type="color" bind:value={bgColor} class="h-9 w-10 rounded border border-slate-600 bg-slate-900 p-0.5 cursor-pointer" />
-						<input type="text" bind:value={bgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
+						<input type="text" bind:value={bgColor} class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-2 py-1.5 text-slate-200 font-mono text-xs focus:outline-none focus:border-violet-500" />
 					</div>
 				</div>
 			</div>
 
-			<button onclick={generate} class="w-full px-5 py-2.5 bg-violet-700 hover:bg-violet-800 text-white rounded-lg font-medium transition-colors">{$t('qrCode').generate}</button>
+			<button onclick={generate} class="w-full px-5 py-2.5 bg-violet-700 hover:bg-violet-800 text-white rounded-md font-medium transition-colors">{$t('qrCode').generate}</button>
 		</div>
 
 		<!-- Preview -->
 		<div class="bg-slate-800 rounded-xl p-6 flex flex-col gap-4 items-center justify-center">
-			<canvas bind:this={canvasEl} class="rounded-lg {!generated ? 'hidden' : ''}"></canvas>
+			<canvas bind:this={canvasEl} class="rounded-md {!generated ? 'hidden' : ''}"></canvas>
 			{#if !generated}
-				<div class="w-48 h-48 bg-slate-900 rounded-lg flex items-center justify-center">
-					<p class="text-slate-300 text-sm text-center px-4">{$t('qrCode').generate}</p>
+				<div class="w-48 h-48 bg-slate-900 rounded-md flex items-center justify-center">
+					<p class="text-slate-300 text-base text-center px-4">{$t('qrCode').generate}</p>
 				</div>
 			{/if}
 			{#if generated}
-				<button onclick={download} class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-sm font-medium transition-colors">{$t('qrCode').download}</button>
+				<button onclick={download} class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-md text-base font-medium transition-colors">{$t('qrCode').download}</button>
 			{/if}
 		</div>
 	</div>
