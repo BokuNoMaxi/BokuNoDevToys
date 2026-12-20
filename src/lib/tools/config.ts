@@ -45,7 +45,7 @@ export const categories: Category[] = [
 		key: 'frontend',
 		tools: [
 			// DE: Border-Radius, Box Shadow, Clip Path, CSS Flex, CSS Grid,
-			//     Einheiten Konverter, Farbkontrast-Prüfer, Farbpaletten,
+			//     Einheiten Konverter, Farbkontrast-Prüfer, Farbskala, Farbpaletten,
 			//     Glassmorphism, Gradient, Seitenverhältnis-Rechner
 			{ id: 'border-radius-generator' },
 			{ id: 'box-shadow-generator' },
@@ -54,6 +54,7 @@ export const categories: Category[] = [
 			{ id: 'css-grid-generator' },
 			{ id: 'unit-converter' },
 			{ id: 'color-contrast-checker' },
+			{ id: 'color-scale' },
 			{ id: 'color-palette-generator' },
 			{ id: 'glassmorphism-generator' },
 			{ id: 'gradient-generator' },

@@ -43,6 +43,7 @@
 	import GradientGenerator from '$lib/tools/GradientGenerator.svelte';
 	import UnitConverter from '$lib/tools/UnitConverter.svelte';
 	import ColorPaletteGenerator from '$lib/tools/ColorPaletteGenerator.svelte';
+	import ColorScale from '$lib/tools/ColorScale.svelte';
 	import GlassmorphismGenerator from '$lib/tools/GlassmorphismGenerator.svelte';
 	import ClipPathGenerator from '$lib/tools/ClipPathGenerator.svelte';
 	import SeoScoreAnalyzer from '$lib/tools/SeoScoreAnalyzer.svelte';
@@ -182,6 +183,8 @@
 			<GradientGenerator />
 		{:else if toolId === 'unit-converter'}
 			<UnitConverter />
+		{:else if toolId === 'color-scale'}
+			<ColorScale />
 		{:else if toolId === 'color-palette-generator'}
 			<ColorPaletteGenerator />
 		{:else if toolId === 'glassmorphism-generator'}

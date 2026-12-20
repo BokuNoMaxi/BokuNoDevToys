@@ -13,7 +13,7 @@ Remote MCP server at `https://devtoys.bokunocompany.at/mcp` (setup: https://devt
 |---|---|
 | Base64, hashes (MD5/SHA), UUID-like random values, passwords | `base64`, `hash_text`, `password_generate`, `random_int`, `random_pick` |
 | Format/convert JSON, SQL, XML→YAML, PHP var_dump→JSON, Markdown→HTML, CSV | `json_format`, `sql_format`, `xml_to_yaml`, `vardump_to_json`, `markdown_to_html`, `csv_parse` |
-| Colors and CSS | `color_convert`, `color_contrast`, `css_unit_convert`, `aspect_ratio` |
+| Colors and CSS | `color_convert`, `color_scale`, `color_contrast`, `css_unit_convert`, `aspect_ratio` |
 | Text | `diff_text`, `text_prettify`, `text_generate`, `regex_test` |
 | Dates and schedules | `timestamp_convert`, `date_add`, `date_diff`, `timezone_convert`, `cron_next_runs` |
 | Logs and SEO | `access_log_analyze`, `error_log_analyze`, `seo_analyze`, `keyword_density`, `schema_extract`, `robots_sitemap_validate` |

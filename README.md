@@ -6,7 +6,7 @@ A collection of browser-based developer tools in one handy web application. Writ
 
 ## Features
 
-BokuNoDevToys currently provides **49 developer-friendly tools** organized into 9 categories:
+BokuNoDevToys currently provides **50 developer-friendly tools** organized into 9 categories:
 
 | Category | Tools | Examples |
 |----------|-------|----------|
@@ -16,7 +16,7 @@ BokuNoDevToys currently provides **49 developer-friendly tools** organized into 
 | **Security** | 3 | Password Generator, Hash Generator, htpasswd Generator |
 | **Generator** | 8 | QR Code, Favicon, cURL to Code, Linux Commands, MySQL Export, Cron Builder, Random Values |
 | **Analyzer** | 5 | Error Log, Access Log, CSV Viewer, IP Info, SVG Viewer |
-| **Frontend & Design** | 11 | CSS Grid Generator, Box Shadow, Gradient, Color Palette, Glassmorphism, Unit Converter, Contrast Checker |
+| **Frontend & Design** | 12 | CSS Grid Generator, Box Shadow, Gradient, Color Scale, Color Palette, Glassmorphism, Unit Converter, Contrast Checker |
 | **SEO** | 6 | SEO Score Analyzer, SERP Preview, Social Card Preview, Schema Analyzer, Keyword Density, Robots/Sitemap |
 | **Scraper** | 1 | YouTube Downloader (yt-dlp) |
 

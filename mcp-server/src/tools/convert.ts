@@ -7,7 +7,7 @@ import { formatJson, minifyJson, formatSql } from '../../../src/lib/core/format'
 import { xmlToYaml } from '../../../src/lib/core/xml';
 import { parseVarDump, vdToPlain } from '../../../src/lib/core/vardump';
 import { markdownToHtml } from '../../../src/lib/core/markdown';
-import { convertColor } from '../../../src/lib/core/color';
+import { convertColor, buildColorScale, colorScaleCode, SCALE_MAX_INTENSITY } from '../../../src/lib/core/color';
 import { loadCsv } from '../../../src/lib/core/csv';
 
 export function registerConvertTools(server: McpServer): void {
@@ -67,12 +67,36 @@ export function registerConvertTools(server: McpServer): void {
 
 	defineTool(server, 'color_convert', {
 		title: 'Convert color formats',
-		description: 'Convert a color (hex, rgb(), hsl(), hsv(), cmyk(), or CSS name) to HEX, RGB, HSL, HSV and CMYK.',
-		input: { color: z.string().max(100).describe('e.g. #8b5cf6, rgb(139, 92, 246), hsl(258, 90%, 66%), violet') },
+		description: 'Convert a color (hex, rgb(), hsl(), hsv(), cmyk(), or CSS name) to HEX, RGB, HSL, HSV, CMYK and OKLCH. oklch(L C H) is also accepted as input.',
+		input: { color: z.string().max(100).describe('e.g. #8b5cf6, rgb(139, 92, 246), hsl(258, 90%, 66%), oklch(.62 .2 295), violet') },
 		run: ({ color }) => {
 			const data = convertColor(color);
 			if (!data) throw new Error('Unrecognized color format');
 			return okJson(data);
+		},
+	});
+
+	defineTool(server, 'color_scale', {
+		title: 'Color scale from a brand color',
+		description: 'Build a 7-step scale (50, 100, 300, 500, 600, 700, 900) from a brand color in OKLCH. All steps keep the hue of the brand color. Returns hex, oklch, usage and contrast to white per step, plus a CSS variables block. intensity (0-1.7) scales the chroma; default derives from the brand color, so grays stay gray.',
+		input: {
+			color: z.string().max(100).describe('Brand color, e.g. #c01b2b, rgb(…), hsl(…) or oklch(.52 .2 24)'),
+			intensity: z.number().min(0).max(SCALE_MAX_INTENSITY).optional().describe('Chroma strength 0-1.7 (default: chroma of the brand color / 0.11)'),
+		},
+		run: ({ color, intensity }) => {
+			const scale = buildColorScale(color, intensity);
+			if (!scale) throw new Error('Unrecognized color format');
+			const r2 = (v: number | null) => (v === null ? null : Math.round(v * 100) / 100);
+			const row = (s: typeof scale.brand) => ({
+				name: s.name, hex: s.hex, oklch: s.oklch, usage: s.usage,
+				contrastWhite: r2(s.contrastWhite), contrastStep900: r2(s.contrast900),
+			});
+			return okJson({
+				intensity: scale.intensity,
+				brand: row(scale.brand),
+				steps: scale.steps.map(row),
+				css: colorScaleCode(scale, 'css-hex'),
+			});
 		},
 	});
 

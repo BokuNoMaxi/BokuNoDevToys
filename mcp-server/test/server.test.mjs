@@ -28,7 +28,7 @@ const call = async (name, args = {}) => {
 
 test('lists all tools with annotations and descriptions', async () => {
 	const { tools } = await client.listTools();
-	assert.equal(tools.length, 32);
+	assert.equal(tools.length, 33);
 	for (const t of tools) {
 		assert.ok(t.description?.length > 10, `${t.name} has a description`);
 		assert.equal(t.annotations?.readOnlyHint, true, `${t.name} is read-only`);
@@ -74,10 +74,28 @@ test('color_convert and color_contrast', async () => {
 	const c = JSON.parse((await call('color_convert', { color: '#8b5cf6' })).text);
 	assert.equal(c.rgb, 'rgb(139, 92, 246)');
 	assert.equal(c.hsl, 'hsl(258, 90%, 66%)');
+	assert.match(c.oklch, /^oklch\(\.\d{3} \.\d{3} \d+(\.\d)?\)$/);
+	assert.equal(JSON.parse((await call('color_convert', { color: 'oklch(52% .196 24)' })).text).hex, '#c01b2a');
 	assert.equal((await call('color_convert', { color: 'nope' })).isError, true);
 	const k = JSON.parse((await call('color_contrast', { foreground: '#ffffff', background: '#000000' })).text);
 	assert.equal(k.ratio, 21);
 	assert.equal(k.aaaNormal, true);
+});
+
+test('color_scale', async () => {
+	const near = (a, b) => [1, 3, 5].every(i => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= 1);
+	const s = JSON.parse((await call('color_scale', { color: 'oklch(.6 .1 255)', intensity: 1 })).text);
+	const want = { 50: '#f0f6fd', 100: '#dbe9fc', 300: '#a6c7f1', 500: '#5788c7', 600: '#3a6aa7', 700: '#2b5180', 900: '#172a41' };
+	for (const st of s.steps) assert.ok(near(st.hex, want[st.name]), `${st.name} ${st.hex}`);
+	assert.equal(s.steps.find(x => x.name === '900').contrastStep900, null);
+	assert.match(s.css, /--farbe-marke: #[0-9a-f]{6};\n  --farbe-50: #f0f6fd;/);
+	assert.ok(s.steps.find(x => x.name === '600').contrastWhite >= 4.5);
+	// graue Marke bleibt grau, ungültige Eingabe und Bereich werden abgelehnt
+	const g = JSON.parse((await call('color_scale', { color: '#808080' })).text);
+	assert.equal(g.intensity, 0);
+	assert.ok(g.steps.every(x => /^#([0-9a-f]{2})\1\1$/.test(x.hex)));
+	assert.equal((await call('color_scale', { color: 'nope' })).isError, true);
+	assert.equal((await call('color_scale', { color: '#fff', intensity: 2 })).isError, true);
 });
 
 test('csv_parse auto-detects delimiter', async () => {

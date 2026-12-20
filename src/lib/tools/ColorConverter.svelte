@@ -79,6 +79,7 @@
 				['hsl',  $t('colorConverter').hsl,  result.data.hsl],
 				['hsv',  $t('colorConverter').hsv,  result.data.hsv],
 				['cmyk', $t('colorConverter').cmyk, result.data.cmyk],
+				['oklch', $t('colorConverter').oklch, result.data.oklch],
 			] as [key, label, value]}
 				<div class="flex items-center gap-3 bg-slate-900 rounded-lg px-4 py-2.5">
 					<span class="text-xs text-slate-300 w-14 shrink-0">{label}</span>
