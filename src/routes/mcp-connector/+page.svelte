@@ -31,13 +31,13 @@
 </svelte:head>
 
 {#snippet codeBlock(key: string, code: string, ariaLabel: string)}
-	<div class="relative bg-slate-900 border border-slate-700 rounded-lg">
-		<pre class="p-4 pr-24 whitespace-pre-wrap break-all text-sm text-violet-300 font-mono"><code>{code}</code></pre>
+	<div class="relative bg-slate-900 border border-slate-700 rounded-md">
+		<pre class="p-4 pr-24 whitespace-pre-wrap break-all text-base text-violet-300 font-mono"><code>{code}</code></pre>
 		<button
 			type="button"
 			onclick={() => copy(key, code)}
 			aria-label={ariaLabel}
-			class="absolute top-2 right-2 text-xs px-3 py-1.5 rounded-lg bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors"
+			class="absolute top-2 right-2 text-xs px-3 py-1.5 rounded-md bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white transition-colors"
 		>{copiedKey === key ? $t('mcpDocs').copied : $t('mcpDocs').copy}</button>
 	</div>
 {/snippet}
@@ -54,19 +54,19 @@
 	<section class="mb-10" aria-labelledby="mcp-connect-heading">
 		<h2 id="mcp-connect-heading" class="text-xl font-semibold text-violet-300 mb-4">{$t('mcpDocs').connectTitle}</h2>
 
-		<h3 class="text-lg font-semibold text-slate-300 mb-2">{$t('mcpDocs').chatTitle}</h3>
+		<h3 class="text-xl font-semibold text-slate-300 mb-2">{$t('mcpDocs').chatTitle}</h3>
 		<ol class="list-decimal pl-6 space-y-1 text-slate-300 mb-3">
 			{#each $t('mcpDocs').chatSteps as step}
 				<li>{step}</li>
 			{/each}
 		</ol>
-		<p class="text-sm text-slate-300 mb-6">{$t('mcpDocs').chatNote}</p>
+		<p class="text-base text-slate-300 mb-6">{$t('mcpDocs').chatNote}</p>
 
-		<h3 class="text-lg font-semibold text-slate-300 mb-2">{$t('mcpDocs').codeTitle}</h3>
+		<h3 class="text-xl font-semibold text-slate-300 mb-2">{$t('mcpDocs').codeTitle}</h3>
 		<p class="text-slate-300 mb-2">{$t('mcpDocs').codeText}</p>
 		<div class="mb-6">{@render codeBlock('cc', CLAUDE_CODE_CMD, $t('mcpDocs').copyCommandAria)}</div>
 
-		<h3 class="text-lg font-semibold text-slate-300 mb-2">{$t('mcpDocs').otherTitle}</h3>
+		<h3 class="text-xl font-semibold text-slate-300 mb-2">{$t('mcpDocs').otherTitle}</h3>
 		<p class="text-slate-300 mb-2">{$t('mcpDocs').otherText}</p>
 		{@render codeBlock('json', CONFIG_JSON, $t('mcpDocs').copyConfigAria)}
 	</section>
@@ -74,7 +74,7 @@
 	<section class="mb-10" aria-labelledby="mcp-tools-heading">
 		<h2 id="mcp-tools-heading" class="text-xl font-semibold text-violet-300 mb-3">{$t('mcpDocs').toolsTitle}</h2>
 		<div class="overflow-x-auto bg-slate-800 rounded-xl">
-			<table class="w-full text-sm text-left">
+			<table class="w-full text-base text-left">
 				<caption class="sr-only">{$t('mcpDocs').toolsCaption}</caption>
 				<thead>
 					<tr class="border-b border-slate-700 text-slate-300">

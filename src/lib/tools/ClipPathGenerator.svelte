@@ -85,7 +85,7 @@
 		<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Vorlagen</label>
 		<div class="flex flex-wrap gap-2">
 			{#each Object.keys(presets) as name}
-				<button onclick={() => applyPreset(name)} class="px-3 py-1.5 rounded-lg text-sm transition-colors {activePreset === name ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{name}</button>
+				<button onclick={() => applyPreset(name)} class="px-3 py-1.5 rounded-md text-base transition-colors {activePreset === name ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{name}</button>
 			{/each}
 		</div>
 	</div>
@@ -105,7 +105,7 @@
 			<svg
 				bind:this={svgEl}
 				viewBox="0 0 100 100"
-				class="w-full rounded-lg border border-slate-700 cursor-crosshair select-none"
+				class="w-full rounded-md border border-slate-700 cursor-crosshair select-none"
 				style="background:#0f172a;aspect-ratio:1"
 				ontouchmove={onTouchMove}
 			>
@@ -143,7 +143,7 @@
 			<!-- Point list -->
 			<div class="space-y-1 max-h-48 overflow-y-auto">
 				{#each points as p, i}
-					<div class="flex items-center gap-2 bg-slate-900 rounded-lg px-3 py-1.5 text-xs">
+					<div class="flex items-center gap-2 bg-slate-900 rounded-md px-3 py-1.5 text-xs">
 						<span class="text-slate-300 w-4">{i + 1}</span>
 						<span class="text-slate-300">X:</span>
 						<input type="number" bind:value={p.x} min="0" max="100" onchange={() => activePreset = ''}
@@ -168,7 +168,7 @@
 					<input type="color" bind:value={boxColor} class="h-7 w-10 rounded border border-slate-600 bg-slate-900 p-0.5 cursor-pointer" />
 				</div>
 			</div>
-			<div class="flex-1 bg-slate-900 rounded-lg flex items-center justify-center min-h-48">
+			<div class="flex-1 bg-slate-900 rounded-md flex items-center justify-center min-h-48">
 				<div
 					class="w-48 h-48"
 					style="background:{boxColor};clip-path:{clipValue};-webkit-clip-path:{clipValue};"
@@ -182,6 +182,6 @@
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">CSS</h2>
 			<button onclick={copy} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{copied ? 'Kopiert!' : 'Kopieren'}</button>
 		</div>
-		<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm font-mono overflow-x-auto">{css}</pre>
+		<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base font-mono overflow-x-auto">{css}</pre>
 	</div>
 </div>

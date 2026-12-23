@@ -35,7 +35,7 @@
 				<!-- Color swatch — click opens native picker -->
 				<div class="relative shrink-0">
 					<div
-						class="w-12 h-11 rounded-lg border-2 cursor-pointer transition-colors {result?.data ? 'border-slate-600 hover:border-violet-500' : 'border-slate-700 bg-slate-900'}"
+						class="w-12 h-11 rounded-md border-2 cursor-pointer transition-colors {result?.data ? 'border-slate-600 hover:border-violet-500' : 'border-slate-700 bg-slate-900'}"
 						style={result?.data ? `background:${result.data.preview}` : ''}
 						onclick={() => colorPickerEl?.click()}
 						role="button"
@@ -58,7 +58,7 @@
 					type="text"
 					bind:value={input}
 					placeholder={$t('colorConverter').placeholder}
-					class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 font-mono text-sm focus:outline-none focus:border-violet-500"
+					class="flex-1 bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 font-mono text-base focus:outline-none focus:border-violet-500"
 					spellcheck="false"
 					autocomplete="off"
 				/>
@@ -67,7 +67,7 @@
 		</div>
 
 		{#if result?.error}
-			<p class="text-red-300 text-sm">{result.error}</p>
+			<p class="text-red-300 text-base">{result.error}</p>
 		{/if}
 	</div>
 
@@ -81,9 +81,9 @@
 				['cmyk', $t('colorConverter').cmyk, result.data.cmyk],
 				['oklch', $t('colorConverter').oklch, result.data.oklch],
 			] as [key, label, value]}
-				<div class="flex items-center gap-3 bg-slate-900 rounded-lg px-4 py-2.5">
+				<div class="flex items-center gap-3 bg-slate-900 rounded-md px-4 py-2.5">
 					<span class="text-xs text-slate-300 w-14 shrink-0">{label}</span>
-					<span class="flex-1 font-mono text-sm text-emerald-400">{value}</span>
+					<span class="flex-1 font-mono text-base text-emerald-400">{value}</span>
 					<button onclick={() => copy(key, value)} class="text-xs text-slate-300 hover:text-slate-100 transition-colors shrink-0">
 						{copiedKey === key ? $t('colorConverter').copied : $t('colorConverter').copy}
 					</button>

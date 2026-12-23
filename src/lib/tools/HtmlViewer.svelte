@@ -133,11 +133,11 @@
 			bind:value={input}
 			placeholder={$t('htmlViewer').placeholder}
 			rows="10"
-			class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 font-mono text-xs placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
+			class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 font-mono text-xs placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
 			spellcheck="false"
 		></textarea>
 		{#if result.error}
-			<p class="mt-2 text-red-300 text-sm">{result.error}</p>
+			<p class="mt-2 text-red-300 text-base">{result.error}</p>
 		{/if}
 	</div>
 
@@ -152,7 +152,7 @@
 				</div>
 			{/if}
 		</div>
-		<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-xs font-mono overflow-x-auto min-h-24 max-h-[32rem] overflow-y-auto whitespace-pre">{result.formatted || $t('htmlViewer').placeholder}</pre>
+		<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-xs font-mono overflow-x-auto min-h-24 max-h-[32rem] overflow-y-auto whitespace-pre">{result.formatted || $t('htmlViewer').placeholder}</pre>
 	</div>
 
 	<!-- Rendered preview -->
@@ -163,12 +163,12 @@
 				<button onclick={() => openPopoutHtml($t('htmlViewer').preview, safeHtml)} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{$t('htmlViewer').popout}</button>
 			{/if}
 		</div>
-		<div class="bg-white rounded-lg px-6 py-5 min-h-24 max-h-[32rem] overflow-y-auto text-black">
+		<div class="bg-white rounded-md px-6 py-5 min-h-24 max-h-[32rem] overflow-y-auto text-black">
 			{#if safeHtml}
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html safeHtml}
 			{:else}
-				<p class="text-slate-700 text-sm">{$t('htmlViewer').placeholder}</p>
+				<p class="text-slate-700 text-base">{$t('htmlViewer').placeholder}</p>
 			{/if}
 		</div>
 	</div>

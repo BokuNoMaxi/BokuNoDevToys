@@ -55,10 +55,10 @@
 	};
 
 	const levelBorder: Record<string, string> = {
-		error: 'border-red-800/60', fatal: 'border-red-800/60', crit: 'border-red-800/60',
-		alert: 'border-red-800/60', emerg: 'border-red-800/60',
-		warn: 'border-amber-700/50', warning: 'border-amber-700/50',
-		notice: 'border-sky-800/50', info: 'border-slate-700',
+		error: 'border-red-900', fatal: 'border-red-900', crit: 'border-red-900',
+		alert: 'border-red-900', emerg: 'border-red-900',
+		warn: 'border-amber-900', warning: 'border-amber-900',
+		notice: 'border-sky-900', info: 'border-slate-700',
 		debug: 'border-slate-800', unknown: 'border-slate-700',
 	};
 </script>
@@ -66,12 +66,12 @@
 <div class="space-y-4">
 	<!-- Input -->
 	<div class="bg-slate-800 rounded-xl p-6 space-y-4">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('errorLog').input}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('errorLog').input}</h2>
 
 		<!-- Drop zone -->
 		<label
-			class="flex flex-col items-center justify-center border-2 border-dashed rounded-lg px-4 py-6 cursor-pointer transition-colors
-				{dragging ? 'border-violet-500 bg-violet-900/20' : 'border-slate-600 hover:border-slate-500'}"
+			class="flex flex-col items-center justify-center border-2 border-dashed rounded-md px-4 py-6 cursor-pointer transition-colors
+				{dragging ? 'border-violet-500 bg-violet-950' : 'border-slate-600 hover:border-slate-500'}"
 			ondragover={(e) => { e.preventDefault(); dragging = true; }}
 			ondragleave={() => dragging = false}
 			ondrop={handleDrop}
@@ -80,7 +80,7 @@
 			<svg class="w-8 h-8 text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 			</svg>
-			<span class="text-sm text-slate-300">{$t('errorLog').dropZone}</span>
+			<span class="text-base text-slate-300">{$t('errorLog').dropZone}</span>
 			{#if fileName}<span class="mt-1 text-xs text-violet-300">{fileName}</span>{/if}
 			<input type="file" accept=".log,.txt" onchange={handleFileInput} class="sr-only" />
 		</label>
@@ -97,17 +97,17 @@
 			bind:value={inputText}
 			placeholder={$t('errorLog').pastePlaceholder}
 			rows="6"
-			class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-xs font-mono resize-y"
+			class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-xs font-mono resize-y"
 		></textarea>
 
 		<div class="flex gap-3">
 			<button
 				onclick={analyze}
 				disabled={!inputText.trim()}
-				class="px-6 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors"
+				class="px-6 py-2.5 bg-violet-700 hover:bg-violet-800 disabled:bg-slate-700 disabled:text-slate-200 disabled:cursor-not-allowed text-white rounded-md font-medium transition-colors"
 			>{$t('errorLog').analyze}</button>
 			{#if inputText || analyzed}
-				<button onclick={clear} class="px-4 py-2.5 text-slate-300 hover:text-slate-100 text-sm transition-colors">{$t('errorLog').clear}</button>
+				<button onclick={clear} class="px-4 py-2.5 text-slate-300 hover:text-slate-100 text-base transition-colors">{$t('errorLog').clear}</button>
 			{/if}
 		</div>
 	</div>
@@ -117,7 +117,7 @@
 		<div class="bg-slate-800 rounded-xl p-6">
 			<div class="flex items-center justify-between mb-4">
 				<div>
-					<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('errorLog').result}</h2>
+					<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('errorLog').result}</h2>
 					<p class="text-xs text-slate-300 mt-1">
 						<span class="text-emerald-400 font-semibold">{groups.length}</span> {$t('errorLog').uniqueErrors}
 						&nbsp;·&nbsp;
@@ -125,18 +125,18 @@
 					</p>
 				</div>
 				{#if groups.length > 0}
-					<button onclick={copy} class="text-sm px-3 py-1 rounded-md border border-slate-600 hover:border-violet-500 text-slate-300 hover:text-violet-300 transition-colors">
+					<button onclick={copy} class="text-base px-3 py-1 rounded-md border border-slate-600 hover:border-violet-500 text-slate-300 hover:text-violet-300 transition-colors">
 						{copied ? $t('errorLog').copied : $t('errorLog').copy}
 					</button>
 				{/if}
 			</div>
 
 			{#if groups.length === 0}
-				<p class="text-slate-300 text-sm">{$t('errorLog').empty}</p>
+				<p class="text-slate-300 text-base">{$t('errorLog').empty}</p>
 			{:else}
 				<div class="space-y-2 max-h-[600px] overflow-y-auto pr-1">
 					{#each groups as g}
-						<div class="border rounded-lg px-4 py-3 bg-slate-900/60 {levelBorder[g.level] ?? 'border-slate-700'}">
+						<div class="border rounded-md px-4 py-3 bg-slate-900 {levelBorder[g.level] ?? 'border-slate-700'}">
 							<div class="flex items-start justify-between gap-3">
 								<div class="flex items-center gap-2 shrink-0">
 									<span class="text-xs font-bold uppercase {levelColor[g.level] ?? 'text-slate-300'}">{g.level}</span>

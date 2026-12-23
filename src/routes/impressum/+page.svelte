@@ -29,28 +29,28 @@
 				{$t('impressum').sourceLinkText}
 			</a>
 		</p>
-		<p class="text-slate-300 text-sm">
+		<p class="text-slate-300 text-base">
 			BokuNoDevToys is released under the GNU Affero General Public License v3.0 (AGPL-3.0-only). If you operate this application as a network service, you must provide access to the source code to all users.
 		</p>
 	</section>
 
 	<section class="mb-8">
 		<h2 class="text-xl font-semibold text-violet-300 mb-4">{$t('impressum').liability}</h2>
-		<p class="text-slate-300 text-sm">
+		<p class="text-slate-300 text-base">
 			{$t('impressum').liabilityText}
 		</p>
 	</section>
 
 	<section class="mb-8">
 		<h2 class="text-xl font-semibold text-violet-300 mb-4">{$t('impressum').thirdParty}</h2>
-		<p class="text-slate-300 text-sm">
+		<p class="text-slate-300 text-base">
 			{$t('impressum').thirdPartyText}
 		</p>
 	</section>
 
 	<section id="datenschutz" class="mb-8">
 		<h2 class="text-xl font-semibold text-violet-300 mb-4">{$t('impressum').privacy}</h2>
-		<div class="text-slate-300 text-sm space-y-3">
+		<div class="text-slate-300 text-base space-y-3">
 			<p>{$t('impressum').privacyIntro}</p>
 			<p>{$t('impressum').privacyCookies}</p>
 			<p>{$t('impressum').privacyAnalytics}</p>
@@ -61,7 +61,7 @@
 
 	<section>
 		<h2 class="text-xl font-semibold text-violet-300 mb-4">{$t('impressum').contact}</h2>
-		<p class="text-slate-300 text-sm">
+		<p class="text-slate-300 text-base">
 			{$t('impressum').contactText}
 		</p>
 	</section>

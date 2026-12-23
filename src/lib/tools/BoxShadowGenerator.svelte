@@ -54,14 +54,14 @@
 				{#each shadows as _, i}
 					<button
 						onclick={() => (activeIdx = i)}
-						class="px-3 py-1 rounded-lg text-xs font-medium transition-colors {activeIdx === i ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
+						class="px-3 py-1 rounded-md text-xs font-medium transition-colors {activeIdx === i ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
 					>
 						Layer {i + 1}
 					</button>
 				{/each}
-				<button onclick={addShadow} class="px-3 py-1 rounded-lg text-xs bg-slate-900 text-slate-300 hover:text-slate-100 transition-colors">+ Layer</button>
+				<button onclick={addShadow} class="px-3 py-1 rounded-md text-xs bg-slate-900 text-slate-300 hover:text-slate-100 transition-colors">+ Layer</button>
 				{#if shadows.length > 1}
-					<button onclick={() => removeShadow(activeIdx)} class="px-3 py-1 rounded-lg text-xs bg-slate-900 text-red-300 hover:text-red-300 transition-colors">✕</button>
+					<button onclick={() => removeShadow(activeIdx)} class="px-3 py-1 rounded-md text-xs bg-slate-900 text-red-300 hover:text-red-300 transition-colors">✕</button>
 				{/if}
 			</div>
 
@@ -69,7 +69,7 @@
 				<!-- Inset toggle -->
 				<label class="flex items-center gap-2 cursor-pointer">
 					<input type="checkbox" bind:checked={shadows[activeIdx].inset} class="accent-violet-500" />
-					<span class="text-sm text-slate-300">Inset</span>
+					<span class="text-base text-slate-300">Inset</span>
 				</label>
 
 				<div class="grid grid-cols-2 gap-3">
@@ -109,8 +109,8 @@
 		<!-- Preview -->
 		<div class="bg-slate-800 rounded-xl p-6 flex flex-col gap-4">
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Vorschau</h2>
-			<div class="flex-1 rounded-lg flex items-center justify-center min-h-40" style="background:{bgColor}">
-				<div class="w-32 h-32 rounded-xl transition-all" style={boxStyle}></div>
+			<div class="flex-1 rounded-md flex items-center justify-center min-h-40" style="background:{bgColor}">
+				<div class="w-32 h-32 rounded-xl transition-colors" style={boxStyle}></div>
 			</div>
 		</div>
 	</div>
@@ -121,6 +121,6 @@
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">CSS</h2>
 			<button onclick={copy} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{copied ? 'Kopiert!' : 'Kopieren'}</button>
 		</div>
-		<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm font-mono overflow-x-auto">{css}</pre>
+		<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base font-mono overflow-x-auto">{css}</pre>
 	</div>
 </div>

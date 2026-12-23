@@ -64,30 +64,30 @@
 
 <div class="space-y-8">
 	<div class="bg-slate-800 rounded-xl p-6 space-y-5">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('dateCalc').calcTitle}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('dateCalc').calcTitle}</h2>
 
 		<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 			<div>
 				<label class="block text-xs text-slate-300 mb-1.5" for="dc-date">{$t('dateCalc').startDate}</label>
 				<input id="dc-date" type="date" bind:value={baseDate}
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
 			</div>
 			<div>
 				<label class="block text-xs text-slate-300 mb-1.5" for="dc-time">{$t('dateCalc').startTime}</label>
 				<input id="dc-time" type="time" bind:value={baseTime}
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
 			</div>
 		</div>
 
 		<div class="flex gap-3" role="group" aria-label="{$t('dateCalc').add} / {$t('dateCalc').subtract}">
 			<button onclick={() => operation = 'add'}
 				aria-pressed={operation === 'add'}
-				class="flex-1 py-2 rounded-lg font-medium transition-colors {operation === 'add' ? 'bg-emerald-800 text-white' : 'bg-slate-700 text-slate-200 hover:text-white'}">
+				class="flex-1 py-2 rounded-md font-medium transition-colors {operation === 'add' ? 'bg-emerald-800 text-white' : 'bg-slate-700 text-slate-200 hover:text-white'}">
 				{$t('dateCalc').add}
 			</button>
 			<button onclick={() => operation = 'sub'}
 				aria-pressed={operation === 'sub'}
-				class="flex-1 py-2 rounded-lg font-medium transition-colors {operation === 'sub' ? 'bg-rose-800 text-white' : 'bg-slate-700 text-slate-200 hover:text-white'}">
+				class="flex-1 py-2 rounded-md font-medium transition-colors {operation === 'sub' ? 'bg-rose-800 text-white' : 'bg-slate-700 text-slate-200 hover:text-white'}">
 				{$t('dateCalc').subtract}
 			</button>
 		</div>
@@ -105,55 +105,55 @@
 					<label class="block text-xs text-slate-300 mb-1.5" for="dc-{field.labelKey}">{$t('dateCalc')[field.labelKey]}</label>
 					<input id="dc-{field.labelKey}" type="number" min="0" value={field.val}
 						oninput={(e) => field.set(parseInt((e.target as HTMLInputElement).value) || 0)}
-						class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono text-center" />
+						class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono text-center" />
 				</div>
 			{/each}
 		</div>
 
-		<button onclick={calculate} class="w-full px-5 py-2.5 bg-violet-700 hover:bg-violet-800 text-white rounded-lg font-medium transition-colors">
+		<button onclick={calculate} class="w-full px-5 py-2.5 bg-violet-700 hover:bg-violet-800 text-white rounded-md font-medium transition-colors">
 			{$t('dateCalc').calculate}
 		</button>
 
-		{#if error}<p class="text-red-300 text-sm" role="alert">{error}</p>{/if}
+		{#if error}<p class="text-red-300 text-base" role="alert">{error}</p>{/if}
 		{#if result}
-			<div class="flex items-center gap-3 bg-slate-900 rounded-lg px-4 py-3">
-				<span class="font-mono text-emerald-400 text-lg flex-1">{result}</span>
+			<div class="flex items-center gap-3 bg-slate-900 rounded-md px-4 py-3">
+				<span class="font-mono text-emerald-400 text-xl flex-1">{result}</span>
 				<button onclick={() => copy(result)} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{$t('dateCalc').copy}</button>
 			</div>
 		{/if}
 	</div>
 
 	<div class="bg-slate-800 rounded-xl p-6 space-y-5">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('dateCalc').diffTitle}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('dateCalc').diffTitle}</h2>
 
 		<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 			<fieldset class="space-y-3">
 				<legend class="text-xs text-slate-300 font-medium uppercase">{$t('dateCalc').dateA}</legend>
 				<input type="date" bind:value={dateA}
 					aria-label="{$t('dateCalc').dateA} — {$t('dateCalc').startDate}"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
 				<input type="time" bind:value={timeA}
 					aria-label="{$t('dateCalc').dateA} — {$t('dateCalc').startTime}"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
 			</fieldset>
 			<fieldset class="space-y-3">
 				<legend class="text-xs text-slate-300 font-medium uppercase">{$t('dateCalc').dateB}</legend>
 				<input type="date" bind:value={dateB}
 					aria-label="{$t('dateCalc').dateB} — {$t('dateCalc').startDate}"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
 				<input type="time" bind:value={timeB}
 					aria-label="{$t('dateCalc').dateB} — {$t('dateCalc').startTime}"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 font-mono" />
 			</fieldset>
 		</div>
 
-		<button onclick={calculateDiff} class="w-full px-5 py-2.5 bg-violet-700 hover:bg-violet-800 text-white rounded-lg font-medium transition-colors">
+		<button onclick={calculateDiff} class="w-full px-5 py-2.5 bg-violet-700 hover:bg-violet-800 text-white rounded-md font-medium transition-colors">
 			{$t('dateCalc').calcDiff}
 		</button>
 
 		{#if diffResult}
-			<div class="bg-slate-900 rounded-lg px-4 py-3">
-				<pre class="font-mono text-sky-300 text-sm whitespace-pre">{diffResult}</pre>
+			<div class="bg-slate-900 rounded-md px-4 py-3">
+				<pre class="font-mono text-sky-300 text-base whitespace-pre">{diffResult}</pre>
 			</div>
 		{/if}
 	</div>

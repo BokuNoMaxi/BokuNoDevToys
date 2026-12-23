@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MiddleTruncate from '$lib/components/MiddleTruncate.svelte';
 	import { t } from '$lib/i18n';
 	import { parseLog, buildSummary, sortedDays, formatBytes, type LogEntry, type DaySummary, type FilterMode } from '$lib/core/accesslog';
 
@@ -101,10 +102,10 @@
 <div class="space-y-4">
 	<!-- Upload -->
 	<div class="bg-slate-800 rounded-xl p-6 space-y-4">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('accessLog').upload}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('accessLog').upload}</h2>
 		<label
-			class="flex flex-col items-center justify-center border-2 border-dashed rounded-lg px-4 py-8 cursor-pointer transition-colors
-				{dragging ? 'border-violet-500 bg-violet-900/20' : 'border-slate-600 hover:border-slate-500'}"
+			class="flex flex-col items-center justify-center border-2 border-dashed rounded-md px-4 py-8 cursor-pointer transition-colors
+				{dragging ? 'border-violet-500 bg-violet-950' : 'border-slate-600 hover:border-slate-500'}"
 			ondragover={(e) => { e.preventDefault(); dragging = true; }}
 			ondragleave={() => dragging = false}
 			ondrop={handleDrop}
@@ -113,7 +114,7 @@
 			<svg class="w-10 h-10 text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
 			</svg>
-			<span class="text-sm text-slate-300">{$t('accessLog').dropZone}</span>
+			<span class="text-base text-slate-300">{$t('accessLog').dropZone}</span>
 			<span class="text-xs text-slate-300 mt-1">Apache / nginx Combined Log Format</span>
 			{#if fileName}<span class="mt-2 text-xs text-violet-300 font-medium">{fileName}</span>{/if}
 			<input type="file" accept=".log,.txt,.gz" onchange={handleFileInput} class="sr-only" />
@@ -137,7 +138,7 @@
 					id="day-select"
 					value={selectedDay}
 					onchange={(e) => selectDay((e.target as HTMLSelectElement).value)}
-					class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-slate-200 focus:outline-none focus:border-violet-500 text-sm"
+					class="bg-slate-900 border border-slate-700 rounded-md px-4 py-2 text-slate-200 focus:outline-none focus:border-violet-500 text-base"
 				>
 					{#each days as d}
 						<option value={d}>{d}</option>
@@ -158,7 +159,7 @@
 					<button
 						onclick={() => setFilter(f.mode)}
 						aria-pressed={filterMode === f.mode}
-						class="text-xs px-3 py-1.5 rounded-lg transition-colors
+						class="text-xs px-3 py-1.5 rounded-md transition-colors
 							{filterMode === f.mode ? 'bg-violet-700 text-white' : 'bg-slate-700 text-slate-200 hover:bg-slate-600 hover:text-white'}"
 					>{f.label}</button>
 				{/each}
@@ -183,7 +184,7 @@
 
 		<!-- Hourly bar chart -->
 		<div class="bg-slate-800 rounded-xl p-6">
-			<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1">{$t('accessLog').requestsPerHour}</h2>
+			<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider mb-1">{$t('accessLog').requestsPerHour}</h2>
 			<!-- Hover info -->
 			<div class="h-5 text-xs text-slate-300 mb-2">
 				{#if hoveredHour !== null}
@@ -243,7 +244,7 @@
 
 		<!-- Status codes -->
 		<div class="bg-slate-800 rounded-xl p-6">
-			<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">{$t('accessLog').statusCodes}</h2>
+			<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider mb-4">{$t('accessLog').statusCodes}</h2>
 			<div class="flex h-5 rounded overflow-hidden gap-px">
 				{#each statusOrder as sg}
 					{#if summary.statuses[sg]}
@@ -259,7 +260,7 @@
 				{#each statusOrder as sg}
 					{#if summary.statuses[sg]}
 						<div class="flex items-center gap-1.5">
-							<div class="w-3 h-3 rounded-sm" style="background: {statusColors[sg]}"></div>
+							<div class="w-3 h-3 rounded" style="background: {statusColors[sg]}"></div>
 							<span class="text-xs text-slate-300">{sg} <span class="font-semibold">{summary.statuses[sg].toLocaleString()}</span></span>
 						</div>
 					{/if}
@@ -270,13 +271,13 @@
 		<!-- Top paths + IPs -->
 		<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 			<div class="bg-slate-800 rounded-xl p-6">
-				<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">{$t('accessLog').topPaths}</h2>
+				<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider mb-3">{$t('accessLog').topPaths}</h2>
 				<div class="space-y-2">
 					{#each summary.topPaths as [path, count]}
 						{@const pct = summary.total > 0 ? count / summary.total * 100 : 0}
 						<div>
 							<div class="flex items-center justify-between mb-0.5">
-								<span class="text-xs font-mono text-slate-300 truncate max-w-[75%]" title={path}>{path}</span>
+								<MiddleTruncate text={path} class="text-xs font-mono text-slate-300 max-w-[75%]" />
 								<span class="text-xs text-slate-300 shrink-0 ml-2">{count}</span>
 							</div>
 							<div class="h-1 bg-slate-700 rounded">
@@ -288,7 +289,7 @@
 			</div>
 
 			<div class="bg-slate-800 rounded-xl p-6">
-				<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">{$t('accessLog').topIPs}</h2>
+				<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider mb-3">{$t('accessLog').topIPs}</h2>
 				<div class="space-y-2">
 					{#each summary.topIPs as [ip, count]}
 						{@const pct = summary.total > 0 ? count / summary.total * 100 : 0}
@@ -308,7 +309,7 @@
 
 		<!-- Top bots -->
 		<div class="bg-slate-800 rounded-xl p-6">
-			<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">{$t('accessLog').topBots}</h2>
+			<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider mb-3">{$t('accessLog').topBots}</h2>
 			{#if summary.topBots.length > 0}
 				<div class="space-y-2">
 					{#each summary.topBots as [name, count]}

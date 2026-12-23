@@ -70,6 +70,10 @@ const en = {
     noResults: 'No tools found.',
   },
   nav: {
+    navigation: 'Navigation',
+    menu: 'Menu',
+    language: 'Language',
+    mobileHeader: 'Header',
     notFound: 'Tool not found',
     goToDatetime: 'Go to DateTime Converter',
     searchLabel: 'Search tools',
@@ -334,6 +338,7 @@ const en = {
     popout: 'Open in window',
   },
   passwordGen: {
+    results: 'Passwords',
     length: 'Length',
     uppercase: 'Uppercase (A–Z)',
     lowercase: 'Lowercase (a–z)',

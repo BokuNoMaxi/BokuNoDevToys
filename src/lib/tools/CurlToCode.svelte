@@ -31,7 +31,7 @@
 				bind:value={input}
 				placeholder={$t('curlToCode').placeholder}
 				rows="5"
-				class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 font-mono text-sm placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
+				class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 font-mono text-base placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
 				spellcheck="false"
 			></textarea>
 			{#if input}
@@ -45,7 +45,7 @@
 				{#each [['js', $t('curlToCode').js], ['php', $t('curlToCode').php], ['python', $t('curlToCode').python]] as [key, label]}
 					<button
 						onclick={() => target = key as 'js' | 'php' | 'python'}
-						class="px-4 py-2 rounded-lg text-sm font-medium transition-colors {target === key ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
+						class="px-4 py-2 rounded-md text-base font-medium transition-colors {target === key ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
 					>{label}</button>
 				{/each}
 			</div>
@@ -60,12 +60,12 @@
 			{/if}
 		</div>
 		{#if result?.error}
-			<p class="text-red-300 text-sm">{result.error}</p>
+			<p class="text-red-300 text-base">{result.error}</p>
 		{:else if result?.code}
-			<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm overflow-x-auto whitespace-pre font-mono leading-relaxed">{result.code}</pre>
+			<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base overflow-x-auto whitespace-pre font-mono leading-relaxed">{result.code}</pre>
 		{:else}
-			<div class="bg-slate-900 rounded-lg px-4 py-8 flex items-center justify-center">
-				<p class="text-slate-300 text-sm">{$t('curlToCode').empty}</p>
+			<div class="bg-slate-900 rounded-md px-4 py-8 flex items-center justify-center">
+				<p class="text-slate-300 text-base">{$t('curlToCode').empty}</p>
 			</div>
 		{/if}
 	</div>

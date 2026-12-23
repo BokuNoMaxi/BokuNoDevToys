@@ -140,17 +140,17 @@
 	] as { label, f, opts, lbl }}
 		<div class="bg-slate-800 rounded-xl p-5">
 			<div class="flex items-center justify-between mb-3">
-				<h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{label}</h3>
+				<h3 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{label}</h3>
 				<div class="flex gap-1 text-xs" role="group">
 					<button
 						onclick={() => f.mode = 'simple'}
 						aria-pressed={f.mode === 'simple'}
-						class="px-3 py-1 rounded-l-md border border-slate-600 transition-colors {f.mode === 'simple' ? 'bg-violet-700 text-white border-violet-700' : 'text-slate-300 hover:text-slate-100'}"
+						class="px-3 py-1 rounded-l-md-md border border-slate-600 transition-colors {f.mode === 'simple' ? 'bg-violet-700 text-white border-violet-700' : 'text-slate-300 hover:text-slate-100'}"
 					>{$t('cronBuilder').simple}</button>
 					<button
 						onclick={() => f.mode = 'manual'}
 						aria-pressed={f.mode === 'manual'}
-						class="px-3 py-1 rounded-r-md border border-slate-600 border-l-0 transition-colors {f.mode === 'manual' ? 'bg-violet-700 text-white border-violet-700' : 'text-slate-300 hover:text-slate-100'}"
+						class="px-3 py-1 rounded-r-md-md border border-slate-600 border-l-0 transition-colors {f.mode === 'manual' ? 'bg-violet-700 text-white border-violet-700' : 'text-slate-300 hover:text-slate-100'}"
 					>{$t('cronBuilder').manual}</button>
 				</div>
 			</div>
@@ -160,8 +160,8 @@
 						<button
 							onclick={() => f.simple = o}
 							aria-pressed={f.simple === o}
-							class="px-3 py-1.5 rounded-lg text-sm font-mono transition-colors {f.simple === o ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
-						><span class="font-bold">{o}</span><span class="ml-2 text-xs opacity-70">{lbl(o)}</span></button>
+							class="px-3 py-1.5 rounded-md text-base font-mono transition-colors {f.simple === o ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
+						><span class="font-bold">{o}</span><span class="ml-2 text-xs">{lbl(o)}</span></button>
 					{/each}
 				</div>
 			{:else}
@@ -169,7 +169,7 @@
 					type="text"
 					value={f.manual}
 					oninput={(e) => setManual(f, (e.target as HTMLInputElement).value)}
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-sm"
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-base"
 					placeholder="* / */5 / 0-5 / 1,2,3"
 				/>
 			{/if}
@@ -178,7 +178,7 @@
 
 	<!-- Command section -->
 	<div class="bg-slate-800 rounded-xl p-6 space-y-3">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('cronBuilder').command}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('cronBuilder').command}</h2>
 		<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 			<div>
 				<label for="cron-user" class="block text-xs text-slate-300 mb-1">{$t('cronBuilder').user}</label>
@@ -186,7 +186,7 @@
 					id="cron-user"
 					bind:value={cmdUser}
 					placeholder="root"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-sm"
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-base"
 				/>
 			</div>
 			<div>
@@ -195,7 +195,7 @@
 					id="cron-cmd"
 					bind:value={cmdCommand}
 					placeholder="/usr/bin/php"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-sm"
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-base"
 				/>
 			</div>
 			<div>
@@ -204,7 +204,7 @@
 					id="cron-params"
 					bind:value={cmdParams}
 					placeholder="/var/www/html/artisan schedule:run"
-					class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-sm"
+					class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-2 text-slate-300 font-mono focus:outline-none focus:border-violet-500 text-base"
 				/>
 			</div>
 		</div>
@@ -215,12 +215,12 @@
 		<!-- Cron expression -->
 		<div>
 			<div class="flex items-center justify-between mb-2">
-				<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('cronBuilder').expression}</h2>
-				<button onclick={() => copy(expression, 'expr')} class="text-sm px-3 py-1 rounded-md border border-slate-600 hover:border-violet-500 text-slate-300 hover:text-violet-300 transition-colors">
+				<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('cronBuilder').expression}</h2>
+				<button onclick={() => copy(expression, 'expr')} class="text-base px-3 py-1 rounded-md border border-slate-600 hover:border-violet-500 text-slate-300 hover:text-violet-300 transition-colors">
 					{copied ? $t('cronBuilder').copied : $t('cronBuilder').copy}
 				</button>
 			</div>
-			<p class="font-mono text-2xl text-emerald-400 bg-slate-900 rounded-lg px-4 py-3 tracking-widest">{expression}</p>
+			<p class="font-mono text-2xl text-emerald-400 bg-slate-900 rounded-md px-4 py-3 tracking-widest">{expression}</p>
 		</div>
 
 		<!-- Full crontab line -->
@@ -232,14 +232,14 @@
 						{copiedFull ? $t('cronBuilder').copied : $t('cronBuilder').copy}
 					</button>
 				</div>
-				<p class="font-mono text-sm text-sky-300 bg-slate-900 rounded-lg px-4 py-3 break-all">{fullLine}</p>
+				<p class="font-mono text-base text-sky-300 bg-slate-900 rounded-md px-4 py-3 break-all">{fullLine}</p>
 			</div>
 		{/if}
 
 		{#if description}
 			<div>
 				<h3 class="text-xs text-slate-300 uppercase tracking-wider mb-1">{$t('cronBuilder').description}</h3>
-				<p class="text-slate-300 text-sm">{description}</p>
+				<p class="text-slate-300 text-base">{description}</p>
 			</div>
 		{/if}
 		{#if nextRuns.length > 0}
@@ -247,7 +247,7 @@
 				<h3 class="text-xs text-slate-300 uppercase tracking-wider mb-2">{$t('cronBuilder').nextRuns}</h3>
 				<ol class="space-y-1">
 					{#each nextRuns as run, i}
-						<li class="text-sm font-mono text-slate-300"><span class="text-slate-300 mr-2">{i+1}.</span>{run}</li>
+						<li class="text-base font-mono text-slate-300"><span class="text-slate-300 mr-2">{i+1}.</span>{run}</li>
 					{/each}
 				</ol>
 			</div>

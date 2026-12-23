@@ -17,7 +17,7 @@
 			let pos = 0;
 			for (const match of matches) {
 				highlighted += escHtml(testStr.slice(pos, match.index));
-				highlighted += `<mark class="bg-amber-400/25 text-amber-300 rounded px-0.5">${escHtml(match.value)}</mark>`;
+				highlighted += `<mark class="bg-amber-900 text-amber-300 rounded px-0.5">${escHtml(match.value)}</mark>`;
 				pos = match.index + match.value.length;
 			}
 			highlighted += escHtml(testStr.slice(pos));
@@ -285,18 +285,18 @@
 	<!-- Pattern + Flags -->
 	<div class="bg-slate-800 rounded-xl p-6 space-y-4">
 		<div>
-			<label for="rx-pattern" class="block text-sm font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('regexTester').pattern}</label>
+			<label for="rx-pattern" class="block text-base font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('regexTester').pattern}</label>
 			<div class="flex items-center gap-0">
-				<span class="px-3 py-2.5 bg-slate-700 rounded-l-lg text-slate-200 text-sm font-mono border border-slate-600 border-r-0">/</span>
+				<span class="px-3 py-2.5 bg-slate-700 rounded-l-md-lg text-slate-200 text-base font-mono border border-slate-600 border-r-0">/</span>
 				<input
 					id="rx-pattern"
 					bind:value={pattern}
 					placeholder={$t('regexTester').patternPlaceholder}
-					class="flex-1 bg-slate-900 border border-slate-600 px-3 py-2.5 text-slate-300 focus:outline-none focus:border-violet-500 text-sm font-mono"
+					class="flex-1 bg-slate-900 border border-slate-600 px-3 py-2.5 text-slate-300 focus:outline-none focus:border-violet-500 text-base font-mono"
 					spellcheck="false"
 					autocomplete="off"
 				/>
-				<span class="px-3 py-2.5 bg-slate-700 rounded-r-lg text-slate-200 text-sm font-mono border border-slate-600 border-l-0">/{(flagG?'g':'')+(flagI?'i':'')+(flagM?'m':'')+(flagS?'s':'')}</span>
+				<span class="px-3 py-2.5 bg-slate-700 rounded-r-md-lg text-slate-200 text-base font-mono border border-slate-600 border-l-0">/{(flagG?'g':'')+(flagI?'i':'')+(flagM?'m':'')+(flagS?'s':'')}</span>
 			</div>
 			{#if result.error}
 				<p role="alert" class="mt-2 text-xs text-red-300">{$t('regexTester').invalidRegex}: {result.error}</p>
@@ -305,15 +305,15 @@
 
 		<!-- Pattern explanation -->
 		{#if explanation.length > 0 && !result.error}
-			<div class="bg-slate-900/70 rounded-lg px-4 py-3">
+			<div class="bg-slate-900 rounded-md px-4 py-3">
 				<p class="text-xs text-slate-300 uppercase tracking-wider mb-2">{$t('regexTester').explanation}</p>
 				<div class="flex flex-wrap gap-y-2 gap-x-0">
 					{#each explanation as tok}
 						<div class="group relative">
-							<span class="font-mono text-sm px-1.5 py-0.5 rounded cursor-default border border-transparent hover:border-slate-600 hover:bg-slate-800 transition-colors {tok.color}">{tok.token}</span>
+							<span class="font-mono text-base px-1.5 py-0.5 rounded cursor-default border border-transparent hover:border-slate-600 hover:bg-slate-800 transition-colors {tok.color}">{tok.token}</span>
 							<!-- Tooltip -->
 							<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:block z-10 pointer-events-none">
-								<div class="bg-slate-700 text-slate-200 text-xs rounded-lg px-3 py-1.5 whitespace-nowrap shadow-lg border border-slate-600 max-w-52 text-center leading-snug">
+								<div class="bg-slate-700 text-slate-200 text-xs rounded-md px-3 py-1.5 whitespace-nowrap shadow-lg border border-slate-600 max-w-52 text-center leading-snug">
 									{tok.desc}
 								</div>
 								<div class="w-2 h-2 bg-slate-700 border-r border-b border-slate-600 rotate-45 mx-auto -mt-1"></div>
@@ -331,7 +331,7 @@
 					<button
 						onclick={toggle as () => void}
 						aria-pressed={active as boolean}
-						class="w-10 py-1.5 rounded-lg text-sm font-mono font-bold transition-colors {active ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
+						class="w-10 py-1.5 rounded-md text-base font-mono font-bold transition-colors {active ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}"
 					>{label}</button>
 				{/each}
 			</div>
@@ -342,7 +342,7 @@
 	<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 		<div class="bg-slate-800 rounded-xl p-6">
 			<div class="flex items-center justify-between mb-3">
-				<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('regexTester').testString}</h2>
+				<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('regexTester').testString}</h2>
 				{#if pattern || testStr}
 					<button onclick={clear} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{$t('regexTester').clear}</button>
 				{/if}
@@ -351,19 +351,19 @@
 				bind:value={testStr}
 				placeholder={$t('regexTester').testPlaceholder}
 				rows="14"
-				class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-sm font-mono resize-y"
+				class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 placeholder-slate-300 focus:outline-none focus:border-violet-500 text-base font-mono resize-y"
 				spellcheck="false"
 			></textarea>
 		</div>
 
 		<div class="bg-slate-800 rounded-xl p-6">
 			<div class="flex items-center gap-3 mb-3">
-				<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">{$t('regexTester').matches}</h2>
+				<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider">{$t('regexTester').matches}</h2>
 				{#if result.matches.length > 0}
-					<span class="text-xs bg-violet-700/40 text-violet-300 px-2 py-0.5 rounded-full">{result.matches.length}</span>
+					<span class="text-xs bg-violet-900 text-violet-300 px-2 py-0.5 rounded-full">{result.matches.length}</span>
 				{/if}
 			</div>
-			<div class="bg-slate-900 rounded-lg px-4 py-3 text-sm font-mono whitespace-pre-wrap break-all min-h-32 max-h-48 overflow-y-auto leading-relaxed text-slate-300 mb-4">
+			<div class="bg-slate-900 rounded-md px-4 py-3 text-base font-mono whitespace-pre-wrap break-all min-h-32 max-h-48 overflow-y-auto leading-relaxed text-slate-300 mb-4">
 				{#if testStr}
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html result.highlighted || ''}
@@ -372,7 +372,7 @@
 				{/if}
 			</div>
 			{#if result.matches.length === 0 && testStr && pattern && !result.error}
-				<p class="text-slate-300 text-sm">{$t('regexTester').noMatches}</p>
+				<p class="text-slate-300 text-base">{$t('regexTester').noMatches}</p>
 			{:else if result.matches.length > 0}
 				<div class="overflow-x-auto max-h-48 overflow-y-auto">
 					<table class="w-full text-xs">
@@ -389,7 +389,7 @@
 						</thead>
 						<tbody>
 							{#each result.matches as match, i}
-								<tr class="border-b border-slate-800/50">
+								<tr class="border-b border-slate-800">
 									<td class="py-1.5 pr-3 text-slate-300">{i + 1}</td>
 									<td class="py-1.5 pr-3 font-mono text-amber-300 break-all">{match.value}</td>
 									{#each match.groups as g}
@@ -409,7 +409,7 @@
 		<button
 			onclick={() => commonPatternsOpen = !commonPatternsOpen}
 			aria-expanded={commonPatternsOpen}
-			class="w-full flex items-center justify-between px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider hover:text-slate-100 transition-colors"
+			class="w-full flex items-center justify-between px-6 py-4 text-base font-semibold text-slate-300 uppercase tracking-wider hover:text-slate-100 transition-colors"
 		>
 			<span>{$t('regexTester').commonPatterns}</span>
 			<svg class="w-4 h-4 transition-transform duration-200 {commonPatternsOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -421,7 +421,7 @@
 				{#each commonPatterns as cp}
 					<button
 						onclick={() => applyPattern(cp.pattern)}
-						class="flex items-start gap-3 text-left px-3 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-700 transition-colors group"
+						class="flex items-start gap-3 text-left px-3 py-2.5 rounded-md bg-slate-900 hover:bg-slate-700 transition-colors group"
 					>
 						<div class="flex-1 min-w-0">
 							<div class="text-xs font-semibold text-slate-300 group-hover:text-slate-100 transition-colors">{cp.name}</div>
@@ -438,7 +438,7 @@
 
 	<!-- Regex Reference -->
 	<div class="bg-slate-800 rounded-xl p-6">
-		<h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">{$t('regexTester').reference}</h2>
+		<h2 class="text-base font-semibold text-slate-300 uppercase tracking-wider mb-4">{$t('regexTester').reference}</h2>
 		<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 			{#each refSections as section}
 				<div>
@@ -446,7 +446,7 @@
 					<table class="w-full text-xs">
 						<tbody>
 							{#each section.rows as [token, desc]}
-								<tr class="border-b border-slate-700/40 last:border-0">
+								<tr class="border-b border-slate-700 last:border-0">
 									<td class="py-1.5 pr-3 font-mono text-amber-300 whitespace-nowrap align-top">{token}</td>
 									<td class="py-1.5 text-slate-300 leading-snug">{desc}</td>
 								</tr>

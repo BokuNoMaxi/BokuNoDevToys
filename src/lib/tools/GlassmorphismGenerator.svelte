@@ -96,15 +96,15 @@
 		<!-- Preview -->
 		<div class="bg-slate-800 rounded-xl p-6 flex flex-col gap-4">
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Vorschau</h2>
-			<div class="flex-1 rounded-lg flex items-center justify-center min-h-48 relative overflow-hidden"
+			<div class="flex-1 rounded-md flex items-center justify-center min-h-48 relative overflow-hidden"
 				style="background:linear-gradient(135deg,{bg1},{bg2})">
 				<!-- Decorative circles -->
 				<div class="absolute w-32 h-32 rounded-full opacity-40 top-4 left-4" style="background:{bg2}"></div>
 				<div class="absolute w-20 h-20 rounded-full opacity-30 bottom-8 right-8" style="background:{bg1}"></div>
 				<!-- Glass card -->
 				<div class="relative z-10 p-6 text-white text-center" style={glassStyle}>
-					<p class="text-lg font-semibold">Glassmorphism</p>
-					<p class="text-sm opacity-80 mt-1">CSS Effect</p>
+					<p class="text-xl font-semibold">Glassmorphism</p>
+					<p class="text-base opacity-80 mt-1">CSS Effect</p>
 				</div>
 			</div>
 		</div>
@@ -115,6 +115,6 @@
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">CSS</h2>
 			<button onclick={copy} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{copied ? 'Kopiert!' : 'Kopieren'}</button>
 		</div>
-		<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm font-mono overflow-x-auto">{css}</pre>
+		<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base font-mono overflow-x-auto">{css}</pre>
 	</div>
 </div>

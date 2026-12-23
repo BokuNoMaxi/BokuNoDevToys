@@ -51,7 +51,7 @@
 				bind:value={input}
 				placeholder={$t('markdownViewer').placeholder}
 				rows="20"
-				class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 font-mono text-sm placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
+				class="w-full bg-slate-900 border border-slate-700 rounded-md px-4 py-3 text-slate-300 font-mono text-base placeholder-slate-300 focus:outline-none focus:border-violet-500 resize-y"
 				spellcheck="false"
 			></textarea>
 		</div>
@@ -63,12 +63,12 @@
 					<button onclick={() => openPopoutHtml($t('markdownViewer').preview, rendered, POPOUT_PROSE_CSS)} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{$t('markdownViewer').popout}</button>
 				{/if}
 			</div>
-			<div class="bg-slate-900 rounded-lg px-6 py-5 min-h-32 overflow-y-auto max-h-[calc(100vh-200px)] prose-md">
+			<div class="bg-slate-900 rounded-md px-6 py-5 min-h-32 overflow-y-auto max-h-[calc(100vh-200px)] prose-md">
 				{#if rendered}
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html rendered}
 				{:else}
-					<p class="text-slate-300 text-sm">{$t('markdownViewer').placeholder}</p>
+					<p class="text-slate-300 text-base">{$t('markdownViewer').placeholder}</p>
 				{/if}
 			</div>
 		</div>

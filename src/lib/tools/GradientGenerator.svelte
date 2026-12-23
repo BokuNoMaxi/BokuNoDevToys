@@ -48,7 +48,7 @@
 				<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Typ</label>
 				<div class="flex gap-2">
 					{#each [['linear','Linear'],['radial','Radial'],['conic','Conic']] as [v, label]}
-						<button onclick={() => gradType = v as GType} class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {gradType === v ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
+						<button onclick={() => gradType = v as GType} class="px-3 py-1.5 rounded-md text-xs font-medium transition-colors {gradType === v ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{label}</button>
 					{/each}
 				</div>
 			</div>
@@ -69,7 +69,7 @@
 				</div>
 				<div class="space-y-2">
 					{#each stops as stop (stop.id)}
-						<div class="flex items-center gap-2 bg-slate-900 rounded-lg px-3 py-2">
+						<div class="flex items-center gap-2 bg-slate-900 rounded-md px-3 py-2">
 							<input type="color" bind:value={stop.color} class="h-8 w-10 rounded border border-slate-600 bg-slate-900 p-0.5 cursor-pointer shrink-0" />
 							<input type="range" min="0" max="100" bind:value={stop.position} class="flex-1 accent-violet-500" />
 							<span class="text-xs font-mono text-slate-300 w-8 text-right">{stop.position}%</span>
@@ -85,7 +85,7 @@
 		<!-- Preview -->
 		<div class="bg-slate-800 rounded-xl p-6 flex flex-col gap-4">
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Vorschau</h2>
-			<div class="flex-1 rounded-lg min-h-40" style="background:{gradStr}"></div>
+			<div class="flex-1 rounded-md min-h-40" style="background:{gradStr}"></div>
 			<!-- Stop bar -->
 			<div class="relative h-4 rounded-full overflow-hidden" style="background:{gradStr}">
 				{#each stops as stop}
@@ -100,6 +100,6 @@
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">CSS</h2>
 			<button onclick={copy} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{copied ? 'Kopiert!' : 'Kopieren'}</button>
 		</div>
-		<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm font-mono overflow-x-auto">{css}</pre>
+		<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base font-mono overflow-x-auto">{css}</pre>
 	</div>
 </div>

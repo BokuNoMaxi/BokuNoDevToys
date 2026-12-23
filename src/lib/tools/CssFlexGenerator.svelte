@@ -42,7 +42,7 @@
 				<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('cssFlex').direction}</label>
 				<div class="flex flex-wrap gap-1.5">
 					{#each directions as d}
-						<button onclick={() => direction = d} class="px-3 py-1.5 rounded-lg text-xs font-mono transition-colors {direction === d ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{d}</button>
+						<button onclick={() => direction = d} class="px-3 py-1.5 rounded-md text-xs font-mono transition-colors {direction === d ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{d}</button>
 					{/each}
 				</div>
 			</div>
@@ -52,7 +52,7 @@
 				<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('cssFlex').justify}</label>
 				<div class="flex flex-wrap gap-1.5">
 					{#each justifies as j}
-						<button onclick={() => justify = j} class="px-3 py-1.5 rounded-lg text-xs font-mono transition-colors {justify === j ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{j}</button>
+						<button onclick={() => justify = j} class="px-3 py-1.5 rounded-md text-xs font-mono transition-colors {justify === j ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{j}</button>
 					{/each}
 				</div>
 			</div>
@@ -62,7 +62,7 @@
 				<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('cssFlex').align}</label>
 				<div class="flex flex-wrap gap-1.5">
 					{#each aligns as a}
-						<button onclick={() => align = a} class="px-3 py-1.5 rounded-lg text-xs font-mono transition-colors {align === a ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{a}</button>
+						<button onclick={() => align = a} class="px-3 py-1.5 rounded-md text-xs font-mono transition-colors {align === a ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{a}</button>
 					{/each}
 				</div>
 			</div>
@@ -72,7 +72,7 @@
 				<label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{$t('cssFlex').wrap}</label>
 				<div class="flex flex-wrap gap-1.5">
 					{#each wraps as w}
-						<button onclick={() => wrap = w} class="px-3 py-1.5 rounded-lg text-xs font-mono transition-colors {wrap === w ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{w}</button>
+						<button onclick={() => wrap = w} class="px-3 py-1.5 rounded-md text-xs font-mono transition-colors {wrap === w ? 'bg-violet-700 text-white' : 'bg-slate-900 text-slate-300 hover:text-slate-100'}">{w}</button>
 					{/each}
 				</div>
 			</div>
@@ -93,7 +93,7 @@
 		<!-- Preview -->
 		<div class="bg-slate-800 rounded-xl p-6 flex flex-col gap-4">
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">{$t('cssFlex').preview}</h2>
-			<div class="flex-1 bg-slate-900 rounded-lg p-3 overflow-auto">
+			<div class="flex-1 bg-slate-900 rounded-md p-3 overflow-auto">
 				<div style={containerStyle}>
 					{#each Array(itemCount) as _, i}
 						<div class="rounded px-3 py-2 {colors[i % colors.length]} text-white text-xs font-mono min-w-10 flex items-center justify-center">{i+1}</div>
@@ -108,6 +108,6 @@
 			<h2 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">{$t('cssFlex').output}</h2>
 			<button onclick={copy} class="text-xs text-slate-300 hover:text-slate-100 transition-colors">{copied ? $t('cssFlex').copied : $t('cssFlex').copy}</button>
 		</div>
-		<pre class="bg-slate-900 rounded-lg px-4 py-3 text-emerald-400 text-sm font-mono overflow-x-auto">{css}</pre>
+		<pre class="bg-slate-900 rounded-md px-4 py-3 text-emerald-400 text-base font-mono overflow-x-auto">{css}</pre>
 	</div>
 </div>
